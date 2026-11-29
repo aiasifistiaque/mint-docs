@@ -162,6 +162,19 @@ const { reply } = await res.json();`}
 				key</strong> (API → Keys) and the channel’s name. When your team answers in that app, your server also sends it to{' '}
 				<C>/chatbot/staff</C> so the bot pauses in that chat.
 			</P>
+			<P>
+				<strong>Connecting a Facebook Page.</strong> The Install tab has a <strong>Facebook Page</strong> button with every
+				step and the webhook code, filled in with your address and key. In short: make a server key, create a Business app at
+				developers.facebook.com with the Messenger product, generate a Page token, put the five values (<C>MINT_SERVER_KEY</C>,{' '}
+				<C>META_APP_ID</C>, <C>META_APP_SECRET</C>, <C>META_VERIFY_TOKEN</C>, <C>META_PAGE_ACCESS_TOKEN</C>) on your server, add
+				the webhook code, then in Messenger → Webhooks add its address and subscribe to <C>messages</C> and{' '}
+				<C>message_echoes</C>. Until Meta approves <C>pages_messaging</C> (App Review and Business Verification) the bot answers
+				only people who have a role on the app.
+			</P>
+			<P>
+				<strong>Instagram</strong> uses the same webhook: connect the Page first, turn on Allow access to messages in the
+				Instagram app, add the Instagram product, and subscribe the Instagram webhook to the same two events.
+			</P>
 		</Section>
 	</Guide>
 );
