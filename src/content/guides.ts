@@ -272,6 +272,7 @@ export const GUIDES: Guide[] = [
 			{ id: 'chatbot-knowledge', title: 'What it knows' },
 			{ id: 'chatbot-try', title: 'Trying it' },
 			{ id: 'chatbot-install', title: 'Putting it on your site' },
+			{ id: 'social-bot', title: 'Social bot: Messenger and Instagram' },
 		],
 	},
 	{

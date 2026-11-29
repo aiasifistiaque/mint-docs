@@ -175,6 +175,93 @@ const { reply } = await res.json();`}
 				<strong>Instagram</strong> uses the same webhook: connect the Page first, turn on Allow access to messages in the
 				Instagram app, add the Instagram product, and subscribe the Instagram webhook to the same two events.
 			</P>
+			<Note>
+				No server of your own? Use the <strong>Social bot</strong> page instead: Mint hosts the webhook for you.
+			</Note>
+		</Section>
+
+		<Section
+			id='social-bot'
+			title='Social bot: Messenger and Instagram'
+			lead='AI → Social bot. Your chatbot answers your Facebook Page and its Instagram account, with no server of your own.'>
+			<P>
+				You make your own Meta app, point its webhook at Mint, and give Mint the app’s keys. The bot uses the same AI,
+				instructions, knowledge and daily limit as the Chatbot page, and its chats appear under Chat conversations. Save the
+				chatbot on the Chatbot page first.
+			</P>
+		</Section>
+
+		<Section
+			id='social-bot-app'
+			title='1. Make a Meta app'
+			lead='At developers.facebook.com → My Apps → Create app.'>
+			<List
+				items={[
+					<>Sign in with the Facebook account that manages your Page.</>,
+					<>
+						Pick the use case <strong>Engage with customers on Messenger from Meta</strong>, and add{' '}
+						<strong>Manage messaging &amp; content on Instagram</strong> for Instagram.
+					</>,
+					<>Connect it to your business portfolio and create it.</>,
+					<>
+						<strong>App settings → Basic</strong> shows the App ID and the App secret. You paste both in step 4.
+					</>,
+				]}
+			/>
+		</Section>
+
+		<Section
+			id='social-bot-page'
+			title='2. Connect your Page (and Instagram)'
+			lead='Messenger → Messenger API Settings → Generate access tokens.'>
+			<P>
+				Press Connect, pick your Page and allow what Meta asks for, then press Generate and copy the{' '}
+				<strong>Page access token</strong>. For Instagram, the account must be a professional account linked to the Page,
+				with <C>Allow access to messages</C> turned on in the Instagram app (Settings → Messages and story replies →
+				Message controls → Connected tools).
+			</P>
+		</Section>
+
+		<Section
+			id='social-bot-webhook'
+			title='3. Point the webhook at Mint'
+			lead='Messenger API Settings → Configure webhooks.'>
+			<P>
+				Paste the <strong>Callback URL</strong> and <strong>Verify token</strong> from the Social bot page and press Verify
+				and save. The address looks like <C>https://api.mintapp.cloud/public/meta/&lt;project id&gt;</C>. Subscribe to{' '}
+				<C>messages</C> and <C>message_echoes</C>. For Instagram, add the same address and token under Instagram → Configure
+				webhooks, field <C>messages</C>.
+			</P>
+			<P>
+				Every call is signed with your App secret, so only your app can use the address. <strong>New token</strong> makes a
+				new verify token; paste it into Meta and verify again.
+			</P>
+		</Section>
+
+		<Section
+			id='social-bot-keys'
+			title='4. Give Mint the app’s keys'
+			lead='App ID, App secret and Page access token, then Save and connect.'>
+			<P>
+				Mint checks each one with Meta, stores the Page’s name, and asks Meta to send that Page’s messages to the webhook.
+				The secret and the token are kept sealed; the page shows only their last 4 characters. Paste a new one any time to
+				replace it.
+			</P>
+		</Section>
+
+		<Section
+			id='social-bot-live'
+			title='5. Test it, then go live'
+			lead='The Status panel shows the last call from Meta and the last error.'>
+			<P>
+				Message your Page from an account with a role on the app; the bot answers in a few seconds. While the app is in
+				Development mode only those people get answers. To answer everyone, get <strong>Advanced access</strong> to{' '}
+				<C>pages_messaging</C> (and <C>instagram_manage_messages</C>) in App Review, then switch the app to Live.
+			</P>
+			<P>
+				When your team writes in a chat from Meta Business Suite, the bot goes quiet there for the hours set on the Chatbot
+				page. The <strong>Answer on</strong> switches turn Messenger or Instagram off.
+			</P>
 		</Section>
 	</Guide>
 );
