@@ -2,6 +2,7 @@ import type { IconType } from '@/components/icons';
 import {
 	Building,
 	Chart,
+	Chat,
 	CreditCard,
 	Cube,
 	Envelope,
@@ -257,6 +258,20 @@ export const GUIDES: Guide[] = [
 			{ id: 'automation-actions', title: 'What it does' },
 			{ id: 'automation-emails', title: 'Seeing and resending emails' },
 			{ id: 'automation-runs', title: 'Runs' },
+		],
+	},
+	{
+		href: '/chatbot',
+		title: 'Chatbot',
+		name: 'AI chatbot',
+		description: 'An AI that answers your website and Messenger visitors from what you tell it, with your own AI key, and hands leads to your team.',
+		icon: Chat,
+		group: 'Build',
+		topics: [
+			{ id: 'chatbot-key', title: 'AI and key' },
+			{ id: 'chatbot-knowledge', title: 'What it knows' },
+			{ id: 'chatbot-try', title: 'Trying it' },
+			{ id: 'chatbot-install', title: 'Putting it on your site' },
 		],
 	},
 	{

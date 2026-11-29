@@ -1,0 +1,169 @@
+import Guide from '@/components/docs/Guide';
+import { C, CodeBlock, List, Note, P, Section, Terms } from '@/components/docs/prose';
+import { guideMeta } from '@/lib/seo';
+
+export const metadata = guideMeta('/chatbot');
+
+/** The AI chatbot (backend docs/chatbot): turning it on, the key, behaviour, knowledge, the demo chat, putting it on a site. Sections are GuideLink targets. */
+
+const SECTIONS = [
+	{ id: 'chatbot', title: 'What the chatbot is' },
+	{ id: 'chatbot-key', title: 'AI and key' },
+	{ id: 'chatbot-behaviour', title: 'How it behaves' },
+	{ id: 'chatbot-knowledge', title: 'What it knows' },
+	{ id: 'chatbot-try', title: 'Trying it' },
+	{ id: 'chatbot-leads', title: 'Leads and your team' },
+	{ id: 'chatbot-install', title: 'Putting it on your site' },
+];
+
+const Chatbot = () => (
+	<Guide
+		href='/chatbot'
+		sections={SECTIONS}
+		open={{ href: '/chatbot', label: 'Open Chatbot' }}>
+		<Section
+			id='chatbot'
+			title='What the chatbot is'
+			lead='AI → Chatbot, inside a project. For roles with Build or Manage projects.'>
+			<P>
+				The chatbot answers people on your website, Messenger, Instagram or WhatsApp. It answers only from what you give it:
+				your articles, documents you upload and records from your own pages, like packages or products. When someone is
+				interested, it asks for their name and a phone number or email and passes them to your team as a lead.
+			</P>
+			<P>
+				It uses <strong>your own AI key</strong>, from Claude, ChatGPT or Gemini, so the answers are billed to your AI account,
+				not to Mint.
+			</P>
+			<Note>
+				The chatbot is turned on per project by Mint. Until it is, the page says it isn’t on yet. Ask us to turn it on for
+				your project.
+			</Note>
+		</Section>
+
+		<Section
+			id='chatbot-key'
+			title='AI and key'
+			lead='The AI & key tab.'>
+			<Terms
+				head={['Setting', 'What it does']}
+				rows={[
+					[<strong key='a'>Answer people</strong>, 'On: the bot answers. Off: messages are still saved, but nobody gets an answer. The demo chat works either way.'],
+					[<strong key='b'>AI</strong>, 'Claude (Anthropic), ChatGPT (OpenAI) or Gemini (Google).'],
+					[<strong key='c'>Model</strong>, 'For Claude, pick from the list: faster models answer sooner and cost less. For the others, type any model name the provider has.'],
+					[<strong key='d'>API key</strong>, 'Your key from that provider. It’s stored encrypted, and after saving only its last four characters are shown. Replace it or Remove it any time.'],
+				]}
+			/>
+		</Section>
+
+		<Section
+			id='chatbot-behaviour'
+			title='How it behaves'
+			lead='The Behaviour tab.'>
+			<List
+				items={[
+					<>
+						<strong>Name and greeting</strong>: what it calls itself, and the first message a visitor sees.
+					</>,
+					<>
+						<strong>Instructions</strong>: how it talks and what it does: tone, language, what to recommend, when to ask for a
+						phone number. Facts go on Knowledge, not here.
+					</>,
+					<>
+						<strong>When it can’t answer</strong>: sent when the AI is down, the key fails or the daily limit is reached.
+					</>,
+					<>
+						<strong>Collect leads</strong>: the bot asks interested people for their details.
+					</>,
+					<>
+						<strong>Pause after your team answers</strong>: when someone from your team writes in a chat, the bot stays quiet in
+						that chat for this many hours.
+					</>,
+					<>
+						<strong>Answers a day</strong>: a cap on what the key spends. After that, people get the fallback message.
+					</>,
+				]}
+			/>
+		</Section>
+
+		<Section
+			id='chatbot-knowledge'
+			title='What it knows'
+			lead='The Knowledge tab. The bot sees changes within a few minutes.'>
+			<List
+				items={[
+					<>
+						<strong>Articles</strong>: on the Chatbot knowledge page: about the business, prices, policies, answers to common
+						questions. An article with the topic <C>Rules for the bot</C> is an instruction it follows, not a fact it tells.
+						Untick <C>Bot uses it</C> to hide an article without deleting it.
+					</>,
+					<>
+						<strong>Upload a document</strong>: a PDF, Word (.docx), text, Markdown, CSV or HTML file, up to 10 MB. Its text
+						becomes an article you can edit; the file itself isn’t kept. A scanned PDF has no text to read.
+					</>,
+					<>
+						<strong>From your pages</strong>: add one of your project’s pages, like Packages or Products, and tick the fields
+						the bot may read. It reads up to the number of records you choose, newest first, and leaves out records marked
+						inactive. Password, file and image fields are never offered.
+					</>,
+				]}
+			/>
+			<P>
+				<strong>See what the bot knows</strong> shows the exact text the bot reads, as it is saved now. A very large knowledge
+				base is trimmed to fit, and the dialog says so.
+			</P>
+		</Section>
+
+		<Section
+			id='chatbot-try'
+			title='Trying it'
+			lead='The Try it chat, beside the settings.'>
+			<P>
+				Ask what a visitor would ask. The demo chat answers with the settings as they are on the page, <em>before</em> you
+				save, so you can change the instructions or the model and try again straight away. Nothing is saved: no conversation
+				and no lead. When the bot would have saved a lead, it shows under the answer. A wrong key or an unknown model shows
+				the provider’s reason in red.
+			</P>
+		</Section>
+
+		<Section
+			id='chatbot-leads'
+			title='Leads and your team'
+			lead='Chat conversations and Chat messages, added to the sidebar the first time you save.'>
+			<P>
+				Every chat is a <strong>Chat conversation</strong>, with its whole thread on the Chat messages tab. When someone leaves
+				their details, the conversation is marked <C>Lead</C>; when they ask for a person, <C>Wants a person</C>. Filter by
+				status to see who needs a reply. Add an <strong>Automation</strong> on Chat conversations to get an email or a
+				notification for each new lead.
+			</P>
+			<P>
+				Turn on <C>Bot off</C> on a conversation to stop the bot in that chat, or set it to <C>Closed</C>.
+			</P>
+		</Section>
+
+		<Section
+			id='chatbot-install'
+			title='Putting it on your site'
+			lead='The Install tab has the code, filled in with your project’s address and key.'>
+			<P>
+				Your website’s chat box sends each message to the chatbot and shows the reply. Browsers are let in only from the
+				domains on Site setup → Domains (and localhost), and each visitor can send 20 messages every 10 minutes.
+			</P>
+			<CodeBlock
+				label='Website'
+				code={`const res = await fetch('https://<api>/public/api/chatbot/chat?apiKey=mint_pk_…', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ visitorId, message, page: location.pathname }),
+});
+const { reply } = await res.json();`}
+			/>
+			<P>
+				Messenger, Instagram and WhatsApp go through your own server, which passes each message on with a <strong>server
+				key</strong> (API → Keys) and the channel’s name. When your team answers in that app, your server also sends it to{' '}
+				<C>/chatbot/staff</C> so the bot pauses in that chat.
+			</P>
+		</Section>
+	</Guide>
+);
+
+export default Chatbot;

@@ -12,6 +12,7 @@ import {
 	BookOpenText as PhBookOpenText,
 	Buildings as PhBuildings,
 	ChartLine as PhChartLine,
+	ChatCircleDots as PhChatCircleDots,
 	ClipboardText as PhClipboardText,
 	Check as PhCheck,
 	Copy as PhCopy,
@@ -95,3 +96,4 @@ export const Webhooks = make(PhWebhooksLogo, 'light');
 export const Lightning = make(PhLightning, 'light');
 export const FilePdf = make(PhFilePdf, 'light');
 export const Report = make(PhClipboardText, 'light');
+export const Chat = make(PhChatCircleDots, 'light');
