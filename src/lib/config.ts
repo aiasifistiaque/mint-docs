@@ -6,7 +6,7 @@
 const trim = (url: string) => url.replace(/\/+$/, '');
 
 /** This site — the guides (canonical URLs, sitemap, Open Graph). */
-export const SITE_URL = trim(process.env.NEXT_PUBLIC_SITE_URL || 'https://docs.mintapp.shop');
+export const SITE_URL = trim(process.env.NEXT_PUBLIC_SITE_URL || 'https://docs.mintapp.dev');
 
 /** The MINT app — the tenant panel, where people sign in and work. */
 export const APP_URL = trim(process.env.NEXT_PUBLIC_APP_URL || 'https://app.mintapp.shop');

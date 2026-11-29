@@ -127,7 +127,7 @@ export const og = async ({ eyebrow, title, accent }: { eyebrow: string; title: s
 				</div>
 				<div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 20, letterSpacing: 4, color: 'rgba(250,248,241,0.55)', textTransform: 'uppercase' }}>
 					<span>Guides · Models · API · Websites</span>
-					<span>docs.mintapp.shop</span>
+					<span>docs.mintapp.dev</span>
 				</div>
 			</div>
 		),
