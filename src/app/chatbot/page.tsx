@@ -31,8 +31,8 @@ const Chatbot = () => (
 				interested, it asks for their name and a phone number or email and passes them to your team as a lead.
 			</P>
 			<P>
-				It uses <strong>your own AI key</strong>, from Claude, ChatGPT or Gemini, so the answers are billed to your AI account,
-				not to Mint.
+				It runs on <strong>Mint AI</strong>, Mint’s own AI, with no key to add. Or use <strong>your own AI key</strong> from Claude,
+				ChatGPT or Gemini, so the answers are billed to your AI account.
 			</P>
 			<Note>
 				The chatbot is turned on per project by Mint. Until it is, the page says it isn’t on yet. Ask us to turn it on for
@@ -48,9 +48,9 @@ const Chatbot = () => (
 				head={['Setting', 'What it does']}
 				rows={[
 					[<strong key='a'>Answer people</strong>, 'On: the bot answers. Off: messages are still saved, but nobody gets an answer. The demo chat works either way.'],
-					[<strong key='b'>AI</strong>, 'Claude (Anthropic), ChatGPT (OpenAI) or Gemini (Google).'],
+					[<strong key='b'>AI</strong>, 'Mint AI (Mint’s own, no key needed; the first answer after a quiet spell can take up to a minute, and it doesn’t save leads by itself yet), Claude (Anthropic), ChatGPT (OpenAI) or Gemini (Google).'],
 					[<strong key='c'>Model</strong>, 'For Claude, pick from the list: faster models answer sooner and cost less. For the others, type any model name the provider has.'],
-					[<strong key='d'>API key</strong>, 'Your key from that provider. It’s stored encrypted, and after saving only its last four characters are shown. Replace it or Remove it any time.'],
+					[<strong key='d'>API key</strong>, 'Not needed for Mint AI. For the others, your key from that provider. It’s stored encrypted, and after saving only its last four characters are shown. Replace it or Remove it any time.'],
 				]}
 			/>
 		</Section>
