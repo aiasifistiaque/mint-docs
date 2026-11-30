@@ -107,6 +107,11 @@ const Chatbot = () => (
 						record out of what the bot knows. Find records by typing in the list. Records marked inactive are always left out,
 						and password, file and image fields are never offered.
 					</>,
+					<>
+						<strong>Websites it reads</strong>: type a website’s address, like <C>www.example.com</C>, and click{' '}
+						<strong>Add website</strong>. The bot reads every page in the site’s sitemap, word for word, and reads them again
+						every 6 hours. Up to 10 websites and 80 pages each. If a page and your articles disagree, the bot goes by the articles.
+					</>,
 				]}
 			/>
 			<P>
