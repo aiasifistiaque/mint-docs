@@ -104,27 +104,39 @@ const Projects = () => (
 			id='create'
 			title='Creating a project'
 			lead='Needs the Create projects permission (Members have it).'>
+			<P>
+				On <A href={`${APP_URL}/projects`}>Projects</A> press <strong>New project</strong>. It opens a page of four steps; the
+				bar at the top shows where you are, and you can click a step you’ve done to go back to it.
+			</P>
 			<List
 				ordered
 				items={[
 					<>
-						On <A href={`${APP_URL}/projects`}>Projects</A> press <strong>New project</strong>.
+						<strong>Kind</strong> — App, Website, Store, Mint SEO or Mint Accounting.
 					</>,
 					<>
-						Give it a name and choose <strong>App</strong> or <strong>Website</strong>. A description is optional.
+						<strong>Name &amp; address</strong> — the name, and the project’s own address{' '}
+						<C>&lt;address&gt;.mintapp.dev</C>. The address follows the name until you change it. It’s checked as you type; if
+						another project has it, a free one is offered (<C>acme-2</C>). More in <A href='#project-address'>its own address</A>.
 					</>,
 					<>
-						For a website, list its <strong>domains</strong> — <C>example.com, www.example.com</C>. Only visits from them are
-						counted in analytics. You can add them later.
+						<strong>Options</strong> — start from blank or a template, a website’s <strong>domains</strong> (only visits from
+						them count in analytics), its <A href='#media-library'>media library</A> and a description. All can change later.
 					</>,
 					<>
-						Choose its <A href='#media-library'>media library</A>: its own, or the organization’s shared one.
-					</>,
-					<>
-						Press <strong>Create project</strong>. It opens straight away.
+						<strong>Review</strong> — check it and press <strong>Create project</strong>. It opens straight away.
 					</>,
 				]}
 			/>
+			<span id='project-address' />
+			<P>
+				<strong>Its own address.</strong> Each project has its own sign-in page at <C>https://&lt;address&gt;.mintapp.dev</C>{' '}
+				— <C>thinkcrypt-website.mintapp.dev</C>. Share it with the people you’ve added on{' '}
+				<A href={`${APP_URL}/panel-admins`}>Panel users</A>: only that project’s logins sign in there, and each address keeps
+				its own sign-in, so being signed in to one project doesn’t sign you in to another. Addresses use 3–63 letters, digits
+				and single hyphens; a few names (<C>admin</C>, <C>app</C>, <C>docs</C>…) are kept for MINT. Stores, Mint SEO and Mint
+				Accounting projects sign in on their own apps.
+			</P>
 		</Section>
 
 		<Section
