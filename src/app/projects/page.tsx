@@ -134,8 +134,8 @@ const Projects = () => (
 				— <C>thinkcrypt-website.mintapp.dev</C>. Share it with the people you’ve added on{' '}
 				<A href={`${APP_URL}/panel-admins`}>Panel users</A>: only that project’s logins sign in there, and each address keeps
 				its own sign-in, so being signed in to one project doesn’t sign you in to another. Addresses use 3–63 letters, digits
-				and single hyphens; a few names (<C>admin</C>, <C>app</C>, <C>docs</C>…) are kept for MINT. Stores, Mint SEO and Mint
-				Accounting projects sign in on their own apps.
+				and single hyphens; a few names (<C>admin</C>, <C>app</C>, <C>docs</C>…) are kept for MINT. Every kind of project has
+				one — a store’s address opens its commerce panel, a Mint SEO or Mint Accounting project’s opens that app.
 			</P>
 		</Section>
 
