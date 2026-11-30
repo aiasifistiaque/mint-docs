@@ -102,8 +102,10 @@ const Chatbot = () => (
 					</>,
 					<>
 						<strong>From your pages</strong>: add one of your project’s pages, like Packages or Products, and tick the fields
-						the bot may read. It reads up to the number of records you choose, newest first, and leaves out records marked
-						inactive. Password, file and image fields are never offered.
+						the bot may read. Under <strong>Which records</strong>, choose <C>Every record</C> (up to the number you set,
+						newest first), <C>Only the ones I pick</C>, or <C>All but the ones I pick</C> to keep a client, a project or one
+						record out of what the bot knows. Find records by typing in the list. Records marked inactive are always left out,
+						and password, file and image fields are never offered.
 					</>,
 				]}
 			/>
@@ -130,7 +132,9 @@ const Chatbot = () => (
 			title='Leads and your team'
 			lead='Chat conversations and Chat messages, added to the sidebar the first time you save.'>
 			<P>
-				Every chat is a <strong>Chat conversation</strong>, with its whole thread on the Chat messages tab. When someone leaves
+				Every chat is a <strong>Chat conversation</strong>. Open one to see its whole thread, from the first message to
+				the last, with the person, the bot and your team side by side and the days marked. Copy or download it as text.
+				Who the person is and the follow-up (status, Bot off, team notes) sit beside the thread. When someone leaves
 				their details, the conversation is marked <C>Lead</C>; when they ask for a person, <C>Wants a person</C>. Filter by
 				status to see who needs a reply. Add an <strong>Automation</strong> on Chat conversations to get an email or a
 				notification for each new lead.
