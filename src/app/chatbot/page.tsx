@@ -194,10 +194,37 @@ const { reply } = await res.json();`}
 			title='Social bot: Messenger and Instagram'
 			lead='AI → Social bot. Your chatbot answers your Facebook Page and its Instagram account, with no server of your own.'>
 			<P>
-				You make your own Meta app, point its webhook at Mint, and give Mint the app’s keys. The bot uses the same AI,
-				instructions, knowledge and daily limit as the Chatbot page, and its chats appear under Chat conversations. Save the
-				chatbot on the Chatbot page first.
+				The easy way is <strong>Connect Facebook</strong>: sign in with Facebook and pick your Page. Teams that want their own
+				app’s name on the messages can still use their own Meta app (steps 1–5 below, under <strong>Use my own Meta app</strong>).
+				Either way the bot uses the same AI, instructions, knowledge and daily limit as the Chatbot page, and its chats appear
+				under Chat conversations. Save the chatbot on the Chatbot page first.
 			</P>
+		</Section>
+
+		<Section
+			id='social-bot-connect'
+			title='Connect Facebook'
+			lead='AI → Social bot → Connect Facebook. No Meta app of your own.'>
+			<List
+				items={[
+					<>
+						Press <strong>Connect Facebook</strong> and sign in with a Facebook account that is an admin of the Page. Facebook
+						asks which Pages and businesses to share: tick the Pages the bot should answer on.
+					</>,
+					<>Back in Mint, pick the Pages and press Connect. Each Page’s linked Instagram account comes with it.</>,
+					<>
+						For Instagram, the account must be a professional account linked to the Page, with{' '}
+						<strong>Allow access to messages</strong> on (Instagram → Settings → Messages and story replies → Message controls →
+						Connected tools).
+					</>,
+					<>Send the Page a message to test it. Each Page has its own Messenger and Instagram switches, and Disconnect.</>,
+					<>
+						A Page belongs to one project. Connecting it in another project moves it there. If Facebook stops accepting a
+						Page (its admin left, changed their password or removed the app), you get a notification and a{' '}
+						<strong>Reconnect</strong> button.
+					</>,
+				]}
+			/>
 		</Section>
 
 		<Section
