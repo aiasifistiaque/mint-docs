@@ -137,6 +137,14 @@ const Projects = () => (
 				and single hyphens; a few names (<C>admin</C>, <C>app</C>, <C>docs</C>…) are kept for MINT. Every kind of project has
 				one — a store’s address opens its commerce panel, a Mint SEO or Mint Accounting project’s opens that app.
 			</P>
+			<P>
+				<strong>Changing it.</strong> In <A href='#project-settings'>Project settings</A> → <strong>Addresses</strong>, press{' '}
+				<strong>Change address</strong>. The same name also makes the project’s addresses in this panel (
+				<C>/&lt;address&gt;/…</C>), so both move together. You can change it <strong>once a month</strong> (every 30 days);
+				the panel shows when the next change is allowed. Old links keep working: the old <C>.mintapp.dev</C> address and old
+				panel links lead to the new one, and payment providers can still reach the project. No other project can ever take
+				an old address. Panel users sign in again at the new address. Update the address anywhere you’ve shared it.
+			</P>
 		</Section>
 
 		<Section
@@ -234,9 +242,15 @@ const Projects = () => (
 			title='Project settings and business details'
 			lead='Project → Settings in the sidebar, inside the project — for the people who can manage it (Manage projects, or Full access in the project).'>
 			<P>
-				<strong>About this project</strong> sums it up: its kind, its address and public API address (each with a copy
+				<strong>About this project</strong> sums it up: its kind, its public API address and project key (each with a copy
 				button), how many people open it (a link to <A href='/organization#project-people'>Project → Members</A>), its models,
 				which media library it uses, the template it was built from, and who made it and when.
+			</P>
+			<P>
+				<strong>Addresses</strong> shows where the project opens: its <strong>panel</strong>,{' '}
+				<C>https://&lt;address&gt;.mintapp.dev</C>, where its panel users sign in (copy it, or <strong>Open</strong> it), and its
+				address in this <strong>tenant panel</strong>. <strong>Change address</strong> picks a new one, at most once a month —
+				see <A href='#project-address'>its own address</A>. Addresses it had before are listed; they still lead here.
 			</P>
 			<P>
 				Below that, the project’s name and description, and its <strong>business details</strong>: logo, business name, address, phone,
