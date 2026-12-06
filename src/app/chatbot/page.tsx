@@ -1,5 +1,5 @@
 import Guide from '@/components/docs/Guide';
-import { C, CodeBlock, List, Note, P, Section, Terms } from '@/components/docs/prose';
+import { A, C, CodeBlock, List, Note, P, Section, Terms } from '@/components/docs/prose';
 import { guideMeta } from '@/lib/seo';
 
 export const metadata = guideMeta('/chatbot');
@@ -10,10 +10,14 @@ const SECTIONS = [
 	{ id: 'chatbot', title: 'What the chatbot is' },
 	{ id: 'chatbot-key', title: 'AI and key' },
 	{ id: 'chatbot-behaviour', title: 'How it behaves' },
+	{ id: 'chatbot-bubble', title: 'The chat button' },
 	{ id: 'chatbot-knowledge', title: 'What it knows' },
 	{ id: 'chatbot-try', title: 'Trying it' },
 	{ id: 'chatbot-leads', title: 'Leads and your team' },
 	{ id: 'chatbot-install', title: 'Putting it on your site' },
+	{ id: 'chatbot-script', title: 'One line of script' },
+	{ id: 'chatbot-cloudflare', title: 'Through Cloudflare' },
+	{ id: 'chatbot-website', title: 'Your own chat box' },
 ];
 
 const Chatbot = () => (
@@ -86,6 +90,38 @@ const Chatbot = () => (
 		</Section>
 
 		<Section
+			id='chatbot-bubble'
+			title='The chat button'
+			lead='Behaviour → Chat button on your website.'>
+			<P>
+				The round button the chat script draws in a corner of every page of your site (see{' '}
+				<A href='#chatbot-script'>One line of script</A>). Choose:
+			</P>
+			<List
+				items={[
+					<>
+						<strong>Colour</strong>: the button, the chat’s header and your visitor’s own messages. Text on it turns black or
+						white by itself so it stays readable.
+					</>,
+					<>
+						<strong>Corner</strong>: bottom right or bottom left.
+					</>,
+					<>
+						<strong>Words on the button</strong>: for example <C>Chat with us</C>. Leave it empty for a round button.
+					</>,
+					<>
+						<strong>Opens by itself after</strong>: open the chat on its own after this many seconds, once per visitor. 0 keeps
+						it closed until they click.
+					</>,
+				]}
+			/>
+			<P>
+				Turn the button off and the script draws nothing; the Cloudflare Worker stops adding it too. The preview shows the
+				button as it will look.
+			</P>
+		</Section>
+
+		<Section
 			id='chatbot-knowledge'
 			title='What it knows'
 			lead='The Knowledge tab. The bot sees changes within a few minutes.'>
@@ -147,6 +183,12 @@ const Chatbot = () => (
 			<P>
 				Turn on <C>Bot off</C> on a conversation to stop the bot in that chat, or set it to <C>Closed</C>.
 			</P>
+			<P>
+				<strong>Answering a website chat yourself.</strong> A website conversation has a reply box under its thread. What
+				you send shows up straight away in the visitor’s open chat, marked <C>Team</C>, and the bot stays quiet in that chat
+				for the hours set in Behaviour. If the visitor has the page closed, they see it the next time they open the chat,
+				and the button shows a dot.
+			</P>
 		</Section>
 
 		<Section
@@ -154,18 +196,10 @@ const Chatbot = () => (
 			title='Putting it on your site'
 			lead='The Install tab has the code, filled in with your project’s address and key.'>
 			<P>
-				Your website’s chat box sends each message to the chatbot and shows the reply. Browsers are let in only from the
-				domains on Site setup → Domains (and localhost), and each visitor can send 20 messages every 10 minutes.
+				There are three ways to put the chat on a website: one line of script (most sites), a Cloudflare Worker (no change
+				to the site at all), or your own chat box that calls the chatbot. Browsers are let in only from the domains on Site
+				setup → Domains (and localhost), and each visitor can send 20 messages every 10 minutes.
 			</P>
-			<CodeBlock
-				label='Website'
-				code={`const res = await fetch('https://<api>/public/api/chatbot/chat?apiKey=mint_pk_…', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ visitorId, message, page: location.pathname }),
-});
-const { reply } = await res.json();`}
-			/>
 			<P>
 				Messenger, Instagram and WhatsApp go through your own server, which passes each message on with a <strong>server
 				key</strong> (API → Keys) and the channel’s name. When your team answers in that app, your server also sends it to{' '}
@@ -187,6 +221,89 @@ const { reply } = await res.json();`}
 			<Note>
 				No server of your own? Use the <strong>Social bot</strong> page instead: Mint hosts the webhook for you.
 			</Note>
+		</Section>
+
+		<Section
+			id='chatbot-script'
+			title='One line of script'
+			lead='Install → Website → Add the chat button.'>
+			<P>
+				Copy the line from the Install tab and paste it just before <C>&lt;/body&gt;</C> on every page. On WordPress use a
+				header-and-footer plugin; on Webflow, Wix or Shopify, the custom code box for the footer.
+			</P>
+			<CodeBlock
+				label='Chat script'
+				code={`<script src="https://<api>/public/chat.js" data-key="mint_pk_…" defer></script>`}
+			/>
+			<P>
+				A chat button appears in the corner, in the colour and words from Behaviour → Chat button. Answers come over a live
+				connection, so a slow AI is never cut off half way, and the conversation follows the visitor from page to page.
+				Where a live connection can’t open (some office networks), the chat still works, just without live team replies.
+			</P>
+			<List
+				items={[
+					<>
+						Open it from your own link or button: <C>window.MintChat.open()</C> (also <C>close()</C> and <C>toggle()</C>).
+					</>,
+					<>
+						Add <C>data-open</C> to the tag to open the chat straight away, for a Contact page.
+					</>,
+				]}
+			/>
+		</Section>
+
+		<Section
+			id='chatbot-cloudflare'
+			title='Through Cloudflare'
+			lead='Install → Website → Or through Cloudflare.'>
+			<P>
+				If the site’s domain is on Cloudflare, a small Worker in <strong>your own</strong> Cloudflare account adds the chat
+				to every page as it passes, and carries the chat through your own domain. Nobody changes the site. The free plan is
+				enough.
+			</P>
+			<List
+				items={[
+					<>Download the Worker from the Install tab (one file, <C>mint-chat.js</C>).</>,
+					<>In Cloudflare: Workers &amp; Pages → Create → Worker, paste the file, and deploy.</>,
+					<>
+						The Worker’s Settings → Variables: add <C>MINT_KEY</C> with your project key.
+					</>,
+					<>
+						Domains &amp; Routes: add <C>www.yoursite.com/*</C> and <C>yoursite.com/*</C>. The site’s DNS records must be
+						proxied (the orange cloud).
+					</>,
+				]}
+			/>
+			<P>
+				Pages load as before, with the chat added before <C>&lt;/body&gt;</C>; pictures, files and forms pass through
+				untouched. If Mint can’t be reached, pages still load. When the chatbot is off or its button is turned off, the
+				Worker leaves pages alone.
+			</P>
+			<Note>
+				Cloudflare runs one Worker per route. If the site already uses Mint’s SEO Worker, use the script line instead.
+			</Note>
+		</Section>
+
+		<Section
+			id='chatbot-website'
+			title='Your own chat box'
+			lead='Install → Website → Or your own chat box.'>
+			<P>
+				Already have a chat box? Send each message to the chatbot and show the reply. Keep one <C>visitorId</C> per visitor
+				(for example in localStorage) so their messages stay in one conversation.
+			</P>
+			<CodeBlock
+				label='Website'
+				code={`const res = await fetch('https://<api>/public/api/chatbot/chat?apiKey=mint_pk_…', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ visitorId, message, page: location.pathname }),
+});
+const { reply } = await res.json();`}
+			/>
+			<P>
+				<C>GET /chatbot/thread?visitorId=…</C> gives the visitor’s conversation so far, to show when they come back.
+			</P>
 		</Section>
 
 		<Section
