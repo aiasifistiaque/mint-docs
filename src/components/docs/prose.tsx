@@ -45,7 +45,8 @@ export const H3 = ({ id, children }: { id?: string; children: ReactNode }) => (
 	</h3>
 );
 
-export const P = ({ children }: { children: ReactNode }) => <p>{children}</p>;
+/** A paragraph; `id` makes it an #anchor a panel's guide link can open at. */
+export const P = ({ children, id }: { children: ReactNode; id?: string }) => <p id={id}>{children}</p>;
 
 /** Inline code. */
 export const C = ({ children }: { children: ReactNode }) => <code>{children}</code>;

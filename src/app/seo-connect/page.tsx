@@ -6,7 +6,9 @@ export const metadata = guideMeta('/seo-connect');
 
 /**
  * Mint SEO: connecting a site you already have (backend docs/seo-panel). The ids are the #anchors the mint-seo app's
- * "How this works ↗" links use (guide('address' | 'choose-a-way' | 'ownership' | 'test')) and the MINT panel's GuideLinks (mint-seo, seo-logins, seo-demo) — keep them in step.
+ * "How this works ↗" links use (guide('address' | 'choose-a-way' | 'ownership' | 'test'), and Connect Cloudflare's 'cloudflare-dns' |
+ * 'cloudflare-token' | 'cloudflare-paste' | 'cloudflare-install' | 'cloudflare-installed' | 'cloudflare-manage') and the MINT panel's
+ * GuideLinks (mint-seo, seo-logins, seo-demo) — keep them in step.
  */
 
 const SECTIONS = [
@@ -16,9 +18,13 @@ const SECTIONS = [
 	{ id: 'seo-demo', title: 'A demo link' },
 	{ id: 'address', title: 'Your site’s address' },
 	{ id: 'choose-a-way', title: 'Choose a way to connect' },
+	{ id: 'cloudflare-dns', title: 'Cloudflare: your site on Cloudflare' },
+	{ id: 'cloudflare-token', title: 'Cloudflare: a token for Mint' },
+	{ id: 'cloudflare-install', title: 'Cloudflare: Mint installs its Worker' },
 	{ id: 'ownership', title: 'Prove the site is yours' },
 	{ id: 'test', title: 'Test the connection' },
 	{ id: 'after', title: 'After you start' },
+	{ id: 'cloudflare-manage', title: 'Updating or removing the Worker' },
 	{ id: 'disconnect', title: 'Pausing and disconnecting' },
 	{ id: 'faq', title: 'Troubleshooting' },
 ];
@@ -99,12 +105,58 @@ const SeoConnect = () => (
 						reads the result; link previews on WhatsApp, Facebook and LinkedIn read the page’s own HTML.
 					</>,
 					<>
-						<strong>Cloudflare Worker</strong> — if your domain is on Cloudflare, paste Mint’s Worker once. It puts your SEO in the HTML
-						itself, so link previews show it too, and it can serve robots.txt and sitemap.xml from Mint.
+						<strong>Cloudflare Worker</strong> — if your domain is on Cloudflare, give Mint a Cloudflare token and Mint installs its
+						Worker in your account for you. It puts your SEO in the HTML itself, so link previews show it too, and it can serve
+						robots.txt and sitemap.xml from Mint.
 					</>,
 				]}
 			/>
 			<Note>Only pages you add under Pages &amp; SEO are Mint’s. Every other page keeps the SEO it has.</Note>
+		</Section>
+
+		<Section
+			id='cloudflare-dns'
+			title='Cloudflare: your site on Cloudflare'>
+			<P>
+				Add your site to a Cloudflare account (the free plan is enough) and change the nameservers at your registrar to the two
+				Cloudflare gives you. In Cloudflare → DNS, make the website’s records <strong>proxied</strong> (orange cloud), and set SSL/TLS
+				to <strong>Full (strict)</strong>. The setup page ticks both off as it sees them — press <strong>Check again</strong> after a
+				change; nameservers can take a few hours to move.
+			</P>
+		</Section>
+
+		<Section
+			id='cloudflare-token'
+			title='Cloudflare: a token for Mint'>
+			<P>
+				Mint installs its Worker in your own Cloudflare account, so it needs a token from you. Press{' '}
+				<strong>Make the token for me</strong>: Cloudflare opens with the three permissions already ticked —{' '}
+				<strong>Workers Scripts: Edit</strong>, <strong>Workers Routes: Edit</strong> and <strong>Zone: Read</strong>. Under{' '}
+				<strong>Zone Resources</strong> pick your site (or All zones), then <strong>Continue to summary</strong> →{' '}
+				<strong>Create Token</strong>, and copy it. Cloudflare shows it once.
+			</P>
+			<Note>
+				The token can only manage Workers and read your zones — it can’t change DNS, SSL or anything else. Mint keeps it locked
+				(encrypted) and never shows it again. You can delete it in Cloudflare any time; Mint then can’t update the Worker until you
+				connect again.
+			</Note>
+		</Section>
+
+		<Section
+			id='cloudflare-install'
+			title='Cloudflare: Mint installs its Worker'>
+			<P id='cloudflare-paste'>
+				Paste the token and press <strong>Check token</strong>. Mint shows what it opens — the Cloudflare account, your site, and the
+				routes it will add (<C>your-site.com/*</C> and <C>www.your-site.com/*</C>) — and changes nothing yet. If one of those routes
+				already runs a Worker of your own, Mint says so: a page runs one Worker, so you choose <strong>Replace it</strong> to use
+				Mint’s. Your Worker stays in your account, and gets the route back if you remove Mint later.
+			</P>
+			<P id='cloudflare-installed'>
+				<strong>Install Mint’s Worker</strong> uploads it with your site’s key, adds the routes set to fail open (your site stays up
+				if the Worker can’t run) and opens your site through it. If your site answers worse through the Worker than without it, Mint
+				takes the routes off again and tells you why — your site is as it was. When it’s in, the step shows the account, Worker,
+				routes and the last check.
+			</P>
 		</Section>
 
 		<Section
@@ -155,18 +207,23 @@ const SeoConnect = () => (
 			<P>
 				If it can’t find Mint, the connection turns to <strong>Needs attention</strong>: a red banner shows on every page, and you and
 				your team get an email and a notification saying what went wrong. Nothing is locked — keep editing. Fix the cause (put the
-				snippet back, or add the Worker’s route again in Cloudflare), then press <strong>Check now</strong> on Connection. When the check
+				snippet back, or on the Cloudflare way connect Cloudflare again to put the route back), then press <strong>Check now</strong> on Connection. When the check
 				passes the banner goes and everyone hears it’s fixed.
 			</P>
 		</Section>
 
 		<Section
-			id='update-worker'
-			title='Updating the Worker'>
+			id='cloudflare-manage'
+			title='Updating or removing the Worker'>
+			<P id='update-worker'>
+				Connection shows the Worker Mint installed: account, version, routes and the last check. When Mint has a newer Worker it says
+				so and shows <strong>Update</strong> — one press and Mint puts it in your account, with the same key and settings.{' '}
+				<strong>Check</strong> looks at the routes in Cloudflare and opens your site through the Worker.
+			</P>
 			<P>
-				Connection shows the version of the Worker on your site. When Mint has a newer one it says <strong>update available</strong>.
-				Press <strong>Copy Worker code</strong> on Connection, paste it over the old code in Cloudflare → Workers → mint-edge →
-				Edit code, and press Deploy. Its settings (MINT_KEY) stay as they are.
+				<strong>Remove from Cloudflare</strong> deletes Mint’s Worker and its routes from your account (a route that was your own
+				Worker’s goes back to it) and forgets the token. If you set the Worker up by hand before, give Mint a token on Connection and it
+				installs the current one in its place.
 			</P>
 		</Section>
 
