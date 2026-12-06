@@ -257,27 +257,34 @@ const Chatbot = () => (
 			title='Through Cloudflare'
 			lead='Install → Website → Or through Cloudflare.'>
 			<P>
-				If the site’s domain is on Cloudflare, a small Worker in <strong>your own</strong> Cloudflare account adds the chat
-				to every page as it passes, and carries the chat through your own domain. Nobody changes the site. The free plan is
-				enough.
+				If the site’s domain is on Cloudflare, Mint can install a small Worker in <strong>your own</strong> Cloudflare
+				account. It adds the chat to every page as it passes and carries the chat through your own domain. Nobody changes
+				the site, and the free plan is enough. You don’t download or paste anything: you give Mint a token once, and Mint
+				installs the Worker and keeps it up to date.
 			</P>
-			<List
-				items={[
-					<>Download the Worker from the Install tab (one file, <C>mint-chat.js</C>).</>,
-					<>In Cloudflare: Workers &amp; Pages → Create → Worker, paste the file, and deploy.</>,
-					<>
-						The Worker’s Settings → Variables: add <C>MINT_KEY</C> with your project key.
-					</>,
-					<>
-						Domains &amp; Routes: add <C>www.yoursite.com/*</C> and <C>yoursite.com/*</C>. The site’s DNS records must be
-						proxied (the orange cloud).
-					</>,
-				]}
-			/>
+			<P id='chatbot-cloudflare-token'>
+				<strong>1. Make a token for Mint.</strong> Type the site’s address (it must be one of the project’s domains, Site
+				setup → Domains) and click <strong>Make the token for me</strong>. Cloudflare opens with the three permissions Mint
+				needs already ticked: Workers Scripts: Edit, Workers Routes: Edit and Zone: Read. Under Zone Resources pick your
+				site, then Continue to summary → Create Token, and copy the token. Cloudflare shows it only once.
+			</P>
+			<P id='chatbot-cloudflare-install'>
+				<strong>2. Paste it and install.</strong> Paste the token and click <strong>Check token</strong>. Mint shows the
+				account, the site and the two routes it will add (<C>yoursite.com/*</C> and <C>www.yoursite.com/*</C>). Click{' '}
+				<strong>Install</strong>: Mint uploads the chat Worker into your account with the project’s key and adds the routes.
+				The site’s DNS records must be proxied (the orange cloud). If another Worker already runs on those routes, Mint asks
+				before it takes them over, and gives them back when you remove the chat Worker.
+			</P>
 			<P>
 				Pages load as before, with the chat added before <C>&lt;/body&gt;</C>; pictures, files and forms pass through
-				untouched. If Mint can’t be reached, pages still load. When the chatbot is off or its button is turned off, the
-				Worker leaves pages alone.
+				untouched. If the Worker or Mint can’t be reached, pages still load. When the chatbot is off or its button is turned
+				off, the Worker leaves pages alone.
+			</P>
+			<P id='chatbot-cloudflare-manage'>
+				<strong>Afterwards.</strong> The same place shows the account, site, Worker version and routes, and checks that your
+				site answers through the Worker. <strong>Update</strong> appears when there is a newer Worker.{' '}
+				<strong>Use another token or site</strong> moves it, and <strong>Remove from Cloudflare</strong> deletes the Worker
+				and its routes and forgets the token. Mint keeps the token locked on its side and never shows it again.
 			</P>
 			<Note>
 				Cloudflare runs one Worker per route. If the site already uses Mint’s SEO Worker, use the script line instead.
