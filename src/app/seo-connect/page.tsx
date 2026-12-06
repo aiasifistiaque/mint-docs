@@ -7,7 +7,8 @@ export const metadata = guideMeta('/seo-connect');
 /**
  * Mint SEO: connecting a site you already have (backend docs/seo-panel). The ids are the #anchors the mint-seo app's
  * "How this works ↗" links use (guide('address' | 'choose-a-way' | 'ownership' | 'test'), and Connect Cloudflare's 'cloudflare-dns' |
- * 'cloudflare-token' | 'cloudflare-paste' | 'cloudflare-install' | 'cloudflare-installed' | 'cloudflare-manage') and the MINT panel's
+ * 'cloudflare-token' | 'cloudflare-paste' | 'cloudflare-install' | 'cloudflare-installed' | 'cloudflare-manage', and Connect Vercel's
+ * 'vercel-token' | 'vercel-paste' | 'vercel-install' | 'vercel-installed' | 'vercel-snippet' | 'vercel-manage') and the MINT panel's
  * GuideLinks (mint-seo, seo-logins, seo-demo) — keep them in step.
  */
 
@@ -21,10 +22,14 @@ const SECTIONS = [
 	{ id: 'cloudflare-dns', title: 'Cloudflare: your site on Cloudflare' },
 	{ id: 'cloudflare-token', title: 'Cloudflare: a token for Mint' },
 	{ id: 'cloudflare-install', title: 'Cloudflare: Mint installs its Worker' },
+	{ id: 'vercel-token', title: 'Vercel: a token for Mint' },
+	{ id: 'vercel-install', title: 'Vercel: Mint adds its rules' },
+	{ id: 'vercel-snippet', title: 'Vercel: the snippet' },
 	{ id: 'ownership', title: 'Prove the site is yours' },
 	{ id: 'test', title: 'Test the connection' },
 	{ id: 'after', title: 'After you start' },
 	{ id: 'cloudflare-manage', title: 'Updating or removing the Worker' },
+	{ id: 'vercel-manage', title: 'Syncing or removing Vercel rules' },
 	{ id: 'disconnect', title: 'Pausing and disconnecting' },
 	{ id: 'faq', title: 'Troubleshooting' },
 ];
@@ -109,6 +114,11 @@ const SeoConnect = () => (
 						Worker in your account for you. It puts your SEO in the HTML itself, so link previews show it too, and it can serve
 						robots.txt and sitemap.xml from Mint.
 					</>,
+					<>
+						<strong>Vercel</strong> — if your site runs on Vercel, give Mint a Vercel token and Mint adds a few routing rules to your
+						project: no DNS change, no redeploy. Link previews show your SEO, redirects, robots.txt and sitemap.xml come from Mint, and
+						the snippet loads from your own domain. Vercel can’t change a page’s HTML, so you still add the snippet for visits and Google.
+					</>,
 				]}
 			/>
 			<Note>Only pages you add under Pages &amp; SEO are Mint’s. Every other page keeps the SEO it has.</Note>
@@ -160,13 +170,70 @@ const SeoConnect = () => (
 		</Section>
 
 		<Section
+			id='vercel-token'
+			title='Vercel: a token for Mint'>
+			<P>
+				Mint adds its rules to your own Vercel project, so it needs a token from you. Press <strong>Open Vercel tokens</strong>, then{' '}
+				<strong>Create Token</strong>: name it “Mint”, set <strong>Scope</strong> to the team your site is in, pick an expiry, and copy
+				it. Vercel shows it once.
+			</P>
+			<Note>
+				A Vercel token opens everything in its scope, so make one just for Mint. Mint only reads your projects and changes routing
+				rules on the one project serving your site; it keeps the token locked (encrypted) and never shows it again. Delete it in Vercel
+				any time — Mint then stops keeping its rules up to date until you connect again.
+			</Note>
+		</Section>
+
+		<Section
+			id='vercel-install'
+			title='Vercel: Mint adds its rules'>
+			<P id='vercel-paste'>
+				Paste the token and press <strong>Check token</strong>. Mint finds the project that serves your domain and shows the team,
+				project and domains, the rules it will add and how many rules of your own the project has — and changes nothing yet. If your
+				project has rule changes that aren’t published, Mint asks you to publish or discard them in Vercel first; it never publishes
+				your changes for you.
+			</P>
+			<P id='vercel-installed'>
+				<strong>Add Mint’s rules</strong> puts Mint’s rules first in your project and keeps yours after them, exactly as they were, and
+				publishes them as one version. Then it opens your site to check: if your site answers worse with the rules than without, Mint
+				puts your old rules back and tells you why. The rules give:
+			</P>
+			<List
+				items={[
+					<>
+						<C>/_mint/track.js</C> and <C>/_mint/api</C> on your own domain — the snippet loads from there, so ad blockers don’t stop it;
+					</>,
+					'your redirects from Redirects, and robots.txt / sitemap.xml when they’re switched on;',
+					'link previews: Facebook, WhatsApp, LinkedIn, X and other preview bots get a page with your title, description and image for each page added under Pages & SEO. Google and people get your real page.',
+				]}
+			/>
+			<P>
+				Vercel allows a set number of rules per project. If yours and Mint’s don’t all fit, Mint leaves out link previews first, then
+				redirects, and says what was left out.
+			</P>
+		</Section>
+
+		<Section
+			id='vercel-snippet'
+			title='Vercel: the snippet'>
+			<P>
+				Vercel sends your pages as they are, so visits and the SEO Google reads still come from one line in your{' '}
+				<C>&lt;head&gt;</C>. On the Vercel way it loads from your own domain:
+			</P>
+			<P>
+				<C>{'<script src="/_mint/track.js" data-key="mint_pk_…" data-api="/_mint/api" data-seo defer></script>'}</C>
+			</P>
+			<P>The setup page shows it with your site’s key filled in — copy it from there.</P>
+		</Section>
+
+		<Section
 			id='ownership'
 			title='Prove the site is yours'>
 			<P>Any one of these is enough:</P>
 			<List
 				items={[
 					'a visit from your site reaches Mint (open your site in a browser after adding the snippet);',
-					'the Worker answers on your site;',
+					'the Worker or Mint’s Vercel rules answer on your site;',
 					<>
 						a DNS TXT record <C>_mint.your-domain.com</C> with the value shown on the setup page (<C>mint-verify=…</C>).
 					</>,
@@ -201,13 +268,14 @@ const SeoConnect = () => (
 			title='When your site needs attention'>
 			<P>
 				Mint checks your site once a day. On the Cloudflare way it looks for its Worker in front of your pages — the Worker also checks
-				in with Mint every time it fetches your settings. With the snippet it looks for the snippet in your page, or for visits arriving
+				in with Mint every time it fetches your settings. On the Vercel way it brings its rules up to date and looks for them on your
+				site. With the snippet it looks for the snippet in your page, or for visits arriving
 				in the last three days.
 			</P>
 			<P>
 				If it can’t find Mint, the connection turns to <strong>Needs attention</strong>: a red banner shows on every page, and you and
 				your team get an email and a notification saying what went wrong. Nothing is locked — keep editing. Fix the cause (put the
-				snippet back, or on the Cloudflare way connect Cloudflare again to put the route back), then press <strong>Check now</strong> on Connection. When the check
+				snippet back, on the Cloudflare way connect Cloudflare again to put the route back, or on the Vercel way give Mint a new token), then press <strong>Check now</strong> on Connection. When the check
 				passes the banner goes and everyone hears it’s fixed.
 			</P>
 		</Section>
@@ -228,11 +296,25 @@ const SeoConnect = () => (
 		</Section>
 
 		<Section
+			id='vercel-manage'
+			title='Syncing or removing Vercel rules'>
+			<P>
+				Connection shows the rules Mint added: team, project, domains, how many rules and previews, and the last check. Mint keeps them
+				in step by itself — when you change redirects or the robots / sitemap switches, and once a day.{' '}
+				<strong>Sync now</strong> does it straight away; <strong>Check</strong> looks for the rules in Vercel and on your site.
+			</P>
+			<P>
+				<strong>Remove from Vercel</strong> takes Mint’s rules out of your project (yours stay as they are) and forgets the token.
+				Take the snippet out of your site too, as <C>/_mint</C> stops answering.
+			</P>
+		</Section>
+
+		<Section
 			id='disconnect'
 			title='Pausing and disconnecting'>
 			<P>
-				On Connection, <strong>Pause Mint on my site</strong> (Cloudflare way) makes the Worker pass every page through untouched — handy
-				to compare before and after. <strong>Disconnect this site</strong> does the same and closes the screens until you set the site
+				On Connection, <strong>Pause Mint on my site</strong> makes the Worker pass every page through untouched (Cloudflare way) or
+				takes Mint’s rules out of your Vercel project for now, leaving only a header that lets Mint’s daily check find the site (Vercel way) — handy to compare before and after. <strong>Disconnect this site</strong> does the same and closes the screens until you set the site
 				up again. Everything you wrote stays saved. If you used the snippet, remove it from your head to stop it loading.
 			</P>
 		</Section>
@@ -244,7 +326,8 @@ const SeoConnect = () => (
 				items={[
 					'“Not yet” on ownership — open your site in a browser first; DNS records can take a while to appear.',
 					'A page keeps its old title — it isn’t added under Pages & SEO, or it isn’t Published.',
-					'Link previews don’t change — Facebook, LinkedIn and WhatsApp keep what they saw; use their re-scrape tools, and use the Worker so the HTML itself carries the SEO.',
+					'Link previews don’t change — Facebook, LinkedIn and WhatsApp keep what they saw; use their re-scrape tools, and use the Worker or the Vercel way so preview bots get your SEO.',
+					'Vercel says your project has unpublished rule changes — publish or discard them in Vercel → Project → Settings → Routing, then try again.',
 				]}
 			/>
 		</Section>
