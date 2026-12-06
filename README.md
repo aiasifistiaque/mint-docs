@@ -21,7 +21,7 @@ npm run dev                  # http://localhost:3200
 |---|---|---|
 | `NEXT_PUBLIC_SITE_URL` | This site: canonical URLs, sitemap, Open Graph | `https://docs.mintapp.dev` |
 | `NEXT_PUBLIC_APP_URL` | The MINT app (tenant panel): Open MINT, and every link to a screen | `https://app.mintapp.shop` |
-| `NEXT_PUBLIC_API_URL` | The backend root, used for the API addresses and `<script>` tags in the guides | `https://api.mintapp.shop` |
+| `NEXT_PUBLIC_API_URL` | The backend root, used for the API addresses and `<script>` tags in the guides | `https://api.mintapp.cloud` |
 | `NEXT_PUBLIC_WEBSITE_URL` | The marketing site, linked from the footer | `https://mintapp.shop` |
 
 ## How it's put together

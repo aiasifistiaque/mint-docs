@@ -12,7 +12,7 @@ export const SITE_URL = trim(process.env.NEXT_PUBLIC_SITE_URL || 'https://docs.m
 export const APP_URL = trim(process.env.NEXT_PUBLIC_APP_URL || 'https://app.mintapp.shop');
 
 /** The backend's root: API addresses and script tags in the guides start here. */
-export const API_ORIGIN = trim(process.env.NEXT_PUBLIC_API_URL || 'https://api.mintapp.shop');
+export const API_ORIGIN = trim(process.env.NEXT_PUBLIC_API_URL || 'https://api.mintapp.cloud');
 
 /** The marketing website. */
 export const WEBSITE_URL = trim(process.env.NEXT_PUBLIC_WEBSITE_URL || 'https://mintapp.shop');
