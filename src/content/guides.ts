@@ -277,6 +277,21 @@ export const GUIDES: Guide[] = [
 		],
 	},
 	{
+		href: '/chatbot-voice',
+		title: 'Chatbot voice',
+		name: 'Voice for the chatbot',
+		description: 'Let visitors talk to the bot and hear the answer, with your own speech-service key: OpenAI, ElevenLabs, Deepgram, Google, Azure and more.',
+		icon: Chat,
+		group: 'Build',
+		topics: [
+			{ id: 'voice', title: 'What voice does' },
+			{ id: 'voice-pick', title: 'Who hears, who speaks' },
+			{ id: 'voice-openai', title: 'Getting an OpenAI key' },
+			{ id: 'voice-elevenlabs', title: 'Getting an ElevenLabs key' },
+			{ id: 'voice-azure', title: 'Getting an Azure key' },
+		],
+	},
+	{
 		href: '/connect-ai',
 		title: 'Connect AI',
 		name: 'Build with your own AI',

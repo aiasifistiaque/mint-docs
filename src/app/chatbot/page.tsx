@@ -201,6 +201,10 @@ const Chatbot = () => (
 				setup → Domains (and localhost), and each visitor can send 20 messages every 10 minutes.
 			</P>
 			<P>
+				Want visitors to <strong>talk</strong> to the bot? The Voice tab adds a microphone with your own speech-service key. See{' '}
+				<A href='/chatbot-voice'>Voice for the chatbot</A>.
+			</P>
+			<P>
 				Messenger, Instagram and WhatsApp go through your own server, which passes each message on with a <strong>server
 				key</strong> (API → Keys) and the channel’s name. When your team answers in that app, your server also sends it to{' '}
 				<C>/chatbot/staff</C> so the bot pauses in that chat.
