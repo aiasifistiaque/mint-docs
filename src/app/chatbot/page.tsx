@@ -18,6 +18,11 @@ const SECTIONS = [
 	{ id: 'chatbot-script', title: 'One line of script' },
 	{ id: 'chatbot-cloudflare', title: 'Through Cloudflare' },
 	{ id: 'chatbot-website', title: 'Your own chat box' },
+	{ id: 'social-bot', title: 'Social bot: Messenger and Instagram' },
+	{ id: 'social-bot-whatsapp', title: 'Social bot: WhatsApp' },
+	{ id: 'social-bot-whatsapp-before', title: 'Before you connect WhatsApp' },
+	{ id: 'social-bot-whatsapp-connect', title: 'Connect WhatsApp' },
+	{ id: 'social-bot-whatsapp-own', title: 'WhatsApp with your own app' },
 ];
 
 const Chatbot = () => (
@@ -429,6 +434,160 @@ const { reply } = await res.json();`}
 			<P>
 				When your team writes in a chat from Meta Business Suite, the bot goes quiet there for the hours set on the Chatbot
 				page. The <strong>Answer on</strong> switches turn Messenger or Instagram off.
+			</P>
+		</Section>
+		<Section
+			id='social-bot-whatsapp'
+			title='Social bot: WhatsApp'
+			lead='AI → Social bot → WhatsApp tab. Your chatbot answers your WhatsApp Business number.'>
+			<P>
+				The Social bot page has two tabs: <strong>Facebook &amp; Instagram</strong> and <strong>WhatsApp</strong>. On the
+				WhatsApp tab, <strong>Connect WhatsApp</strong> signs you in with Facebook and sets up the number in a few
+				minutes, with no Meta app of your own. Teams that want their own app can use <strong>Use my own WhatsApp app</strong>{' '}
+				instead. Either way the bot uses the same AI, instructions, knowledge and daily limit as the Chatbot page, and its
+				chats appear under Chat conversations.
+			</P>
+		</Section>
+
+		<Section
+			id='social-bot-whatsapp-before'
+			title='Before you connect WhatsApp'
+			lead='What you need, and what WhatsApp asks of you.'>
+			<List
+				items={[
+					<>
+						<strong>A phone number for the bot.</strong> It can’t be in use on the WhatsApp or WhatsApp Business app at the
+						same time. Use a new number, or delete the WhatsApp account on that number first. It must be able to get an SMS
+						or a call for the code.
+					</>,
+					<>A Facebook account. Meta puts the number in a WhatsApp Business account under your business portfolio.</>,
+					<>
+						A <strong>display name</strong> that matches your business. Meta checks it before the name shows to customers.
+					</>,
+					<>
+						<strong>The 24-hour window.</strong> The bot answers freely within 24 hours of a customer’s last message. It
+						never starts a conversation on its own.
+					</>,
+					<>
+						<strong>Meta bills your WhatsApp Business account</strong>, not Mint. Replies inside the 24-hour window are
+						free today; see Meta’s WhatsApp pricing page for your country.
+					</>,
+					<>
+						New businesses can talk to a limited number of people a day until Meta <strong>verifies the business</strong>{' '}
+						(Business settings → Security centre).
+					</>,
+				]}
+			/>
+		</Section>
+
+		<Section
+			id='social-bot-whatsapp-connect'
+			title='Connect WhatsApp'
+			lead='AI → Social bot → WhatsApp → Connect WhatsApp. No Meta app of your own.'>
+			<List
+				items={[
+					<>
+						Press <strong>Connect WhatsApp</strong>. A Facebook window opens: sign in, pick or create your business
+						portfolio and a WhatsApp Business account, then add your phone number and display name and enter the code Meta
+						sends.
+					</>,
+					<>
+						Back in Mint, pick the number and set a <strong>6-digit PIN</strong> (two-step verification). Keep it: Meta asks
+						for it if the number is ever registered again.
+					</>,
+					<>
+						Press Connect. Mint registers the number and asks Meta to send its messages to Mint. Send the number a WhatsApp
+						message to test it.
+					</>,
+					<>
+						Each number has its own on switch, status, last message and Disconnect. <strong>Add another number</strong>{' '}
+						connects more.
+					</>,
+					<>
+						A number belongs to one project; connecting it in another project moves it there. If Meta stops accepting the
+						connection, you get a notification and a <strong>Reconnect</strong> button.
+					</>,
+				]}
+			/>
+		</Section>
+
+		<Section
+			id='social-bot-whatsapp-own'
+			title='WhatsApp with your own app'
+			lead='Turn on “Use my own WhatsApp app” and follow the steps below.'>
+			<P>
+				Use this when you already run a Meta app with WhatsApp, or want your own app in charge. You make the app, add the
+				number, and give Mint a token; Mint does the rest.
+			</P>
+		</Section>
+
+		<Section
+			id='social-bot-whatsapp-app'
+			title='1. Make a Meta app with WhatsApp'
+			lead='At developers.facebook.com → My Apps → Create app.'>
+			<P>
+				Pick the use case <strong>Connect with customers through WhatsApp</strong>, connect the app to your business
+				portfolio and create it. <strong>App settings → Basic</strong> shows the App ID and App secret.
+			</P>
+		</Section>
+
+		<Section
+			id='social-bot-whatsapp-number'
+			title='2. Add your phone number'
+			lead='WhatsApp → API Setup (or WhatsApp Manager → Phone numbers).'>
+			<P>
+				Add the number, verify it with the code, and set its two-step verification PIN. Copy the{' '}
+				<strong>Phone number ID</strong> and the <strong>WhatsApp Business account ID</strong>; both are long numbers, not
+				the phone number itself.
+			</P>
+		</Section>
+
+		<Section
+			id='social-bot-whatsapp-token'
+			title='3. Make a token that never expires'
+			lead='Business settings → Users → System users.'>
+			<P>
+				Add a system user (Admin), assign it your app and the WhatsApp Business account with full control, then{' '}
+				<strong>Generate new token</strong> for your app with expiry <C>Never</C> and the permissions{' '}
+				<C>whatsapp_business_messaging</C> and <C>whatsapp_business_management</C>. The temporary token on API Setup lasts
+				only a day, so don’t use it.
+			</P>
+		</Section>
+
+		<Section
+			id='social-bot-whatsapp-webhook'
+			title='4. Point the webhook at Mint'
+			lead='WhatsApp → Configuration → Webhook → Edit.'>
+			<P>
+				Paste the <strong>Callback URL</strong> and <strong>Verify token</strong> from the WhatsApp tab and press Verify and
+				save. The address looks like <C>https://api.mintapp.cloud/public/whatsapp/&lt;project id&gt;</C>. Then subscribe to
+				the field <C>messages</C>. <strong>New token</strong> makes a new verify token; paste it into Meta and verify again.
+			</P>
+		</Section>
+
+		<Section
+			id='social-bot-whatsapp-keys'
+			title='5. Give Mint the keys'
+			lead='App ID, App secret, Phone number ID, WhatsApp Business account ID and access token, then Save and connect.'>
+			<P>
+				Mint checks the number and token with Meta, stores the number and its display name, and subscribes your app to the
+				WhatsApp Business account. Every call from Meta is checked against your App secret. The secret and the token are
+				kept sealed; the page shows only their last 4 characters.
+			</P>
+		</Section>
+
+		<Section
+			id='social-bot-whatsapp-live'
+			title='6. Test it, then go live'
+			lead='The Status panel shows the last message from Meta and the last error.'>
+			<P>
+				Send the number a WhatsApp message; the bot answers in a few seconds. While the app is in Development mode it only
+				answers numbers added as test recipients. Switch the app to Live (and verify your business) to answer everyone. The{' '}
+				<strong>Answer on</strong> switch turns WhatsApp off without disconnecting.
+			</P>
+			<P>
+				When your team replies from the WhatsApp Business app on a connected number, the bot goes quiet in that chat for the
+				hours set on the Chatbot page.
 			</P>
 		</Section>
 	</Guide>
