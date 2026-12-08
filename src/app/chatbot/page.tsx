@@ -110,6 +110,10 @@ const Chatbot = () => (
 						<strong>Words on the button</strong>: for example <C>Chat with us</C>. Leave it empty for a round button.
 					</>,
 					<>
+						<strong>Icon, Font and Corners</strong>: the picture on the button (a speech bubble, sparkle, headset, smile…), the
+						typeface inside the chat, and how round the chat box, button, messages and fields are, from square to very round.
+					</>,
+					<>
 						<strong>Opens by itself after</strong>: open the chat on its own after this many seconds, once per visitor. 0 keeps
 						it closed until they click.
 					</>,
