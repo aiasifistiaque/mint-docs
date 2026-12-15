@@ -8,8 +8,9 @@ export const metadata = guideMeta('/analytics');
 /**
  * Website analytics: the tracker (backend routes-public/track.ts), what it
  * records, and the Analytics page — Overview, Visitors with each one's
- * journey, Live (docs/multi-tenancy WO-19, WO-56). `analytics`, `visitors`,
- * `journey`, `live-visitors` and `traffic-sources` are GuideLink targets.
+ * journey, Live, Bots (docs/multi-tenancy WO-19, WO-56, WO-61). `analytics`,
+ * `visitors`, `journey`, `live-visitors`, `traffic-sources`, `bots`, `bot-kinds`,
+ * `bot-indexing` and `bot-hits` are GuideLink targets.
  */
 
 const SECTIONS = [
@@ -22,6 +23,10 @@ const SECTIONS = [
 	{ id: 'visitors', title: 'Visitors' },
 	{ id: 'journey', title: 'A visitor’s journey' },
 	{ id: 'live-visitors', title: 'Live' },
+	{ id: 'bots', title: 'Bots' },
+	{ id: 'bot-kinds', title: 'How bots are spotted' },
+	{ id: 'bot-indexing', title: 'Search engine indexing' },
+	{ id: 'bot-hits', title: 'Every bot hit' },
 	{ id: 'events', title: 'Clicks and events' },
 	{ id: 'identify', title: 'Knowing who a visitor is' },
 	{ id: 'privacy', title: 'Privacy' },
@@ -80,7 +85,7 @@ const Analytics = () => (
 		<Section
 			id='reports'
 			title='The Analytics page'
-			lead='Three tabs — Overview, Visitors and Live. Choose today, the last 7, 30 or 90 days, or 12 months.'>
+			lead='Four tabs — Overview, Visitors, Live and Bots. Choose today, the last 7, 30 or 90 days, or 12 months.'>
 			<List
 				items={[
 					'Overview: six numbers, each against the same length of time just before — page views, visitors, visits, pages per visit, average visit and bounce rate — and page views per day.',
@@ -90,6 +95,7 @@ const Analytics = () => (
 					'What they use: devices, device models, browsers, operating systems and screen sizes.',
 					'Visitors: everyone seen in the period — see below.',
 					'Live: who is on the site right now.',
+					'Bots: search engines, AI crawlers and other bots — kept out of every other number. See below.',
 				]}
 			/>
 			<P>
@@ -181,6 +187,74 @@ const Analytics = () => (
 		</Section>
 
 		<Section
+			id='bots'
+			title='Bots'
+			lead='Analytics → Bots shows the visits that aren’t people — and keeps them out of every other number on Analytics.'>
+			<P>
+				Search engines read your pages to put them in their results, AI tools read them to answer questions, and link
+				previews read them to draw a card when someone shares a link. Some scripts also open pages in a real browser from a
+				cloud server. None of these are people, so Overview, Visitors and Live leave them out; Overview says how many it
+				left out.
+			</P>
+			<List
+				items={[
+					'Five numbers: bot hits (and people’s page views beside them), different bots, the share of all traffic, search engine crawls and pages crawled, AI crawler hits.',
+					'Bot hits per day.',
+					'By kind — how many hits each kind of bot made — and the pages bots ask for most.',
+					'Bots: each bot with its kind, how it was seen, the last page it asked for and when, its pages and hits. Click one to see only its hits.',
+					'Indexing and Every hit — see below.',
+				]}
+			/>
+		</Section>
+
+		<Section
+			id='bot-kinds'
+			title='How bots are spotted'>
+			<Terms
+				head={['Kind', 'What it is']}
+				rows={[
+					['Search engines', 'Google, Bing, Apple, Yandex, Baidu, DuckDuckGo… indexing your pages.'],
+					['AI crawlers', 'ChatGPT, Claude, Perplexity, Common Crawl, ByteDance and others.'],
+					['SEO tools', 'Ahrefs, Semrush, Moz, Majestic…'],
+					['Link previews', 'Facebook, WhatsApp, X, LinkedIn, Slack, Telegram, Discord building a card for a shared link.'],
+					['Monitors & speed tests', 'Uptime checks, Lighthouse and PageSpeed.'],
+					['Scripts & automated browsers', 'curl, Python and other scripts, headless Chrome, and any browser that says it is driven by software.'],
+					['Cloud servers', 'A “browser” on Google Cloud, Amazon, Microsoft Azure, DigitalOcean and other hosting networks — people don’t browse from there. VPNs and Cloudflare WARP are not counted.'],
+					['Other bots', 'Anything else that calls itself a bot, crawler or spider.'],
+				]}
+			/>
+			<P>
+				A bot that names a search engine is checked against that search engine’s own addresses.{' '}
+				<em>Verified</em> means the address really is theirs; <em>Not verified</em> means someone is using the name —
+				treat those like any other script.
+			</P>
+		</Section>
+
+		<Section
+			id='bot-indexing'
+			title='Search engine indexing'>
+			<P>
+				Indexing lists every page a verified search engine read in the period, which ones read it and when they last did.
+				A page missing here hasn’t been crawled in that time.
+			</P>
+			<Note>
+				Google and Bing often read a page without running its scripts, so the tracking snippet alone sees only some of
+				their visits. Mint also counts the robots.txt, sitemap and link previews it serves. To see every crawl, connect
+				Cloudflare on Site setup: Mint’s Worker then reports each page a bot asks for.
+			</Note>
+		</Section>
+
+		<Section
+			id='bot-hits'
+			title='Every bot hit'>
+			<P>
+				Each page a bot asked for, newest first: when, which bot (verified or not), the page and how it was seen — Ran the
+				page (the tracking snippet), Cloudflare, robots.txt, Sitemap or Page head — and the network and address it came
+				from. Filter to one bot or one kind.
+			</P>
+		</Section>
+
+		<Section
 			id='events'
 			title='Clicks and events'>
 			<P>Links to other sites are counted as clicks automatically. To count a click on anything else, name it:</P>
@@ -255,7 +329,7 @@ MintAnalytics.reset();`}
 					['My own visits don’t show', 'Your domain isn’t in the project’s list, or your browser sends Do Not Track.'],
 					['There’s no Analytics in the sidebar', 'The project is an app (analytics is for websites), or your role can’t read records.'],
 					['Testing on localhost doesn’t count', 'localhost isn’t one of your domains. Test on the live site, or clear the domains while you test.'],
-					['Numbers differ from another tool', 'Each tool counts its own way (bots, Do Not Track, ad blockers). Compare trends, not totals.'],
+					['Numbers differ from another tool', 'Each tool counts its own way (bots, Do Not Track, ad blockers). Mint leaves bots out — they’re on the Bots tab. Compare trends, not totals.'],
 				]}
 			/>
 		</Section>
