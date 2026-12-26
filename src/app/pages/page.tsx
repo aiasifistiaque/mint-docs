@@ -579,6 +579,15 @@ const Pages = () => (
 				fields as text, one per line — <em>Bank Name: City Bank</em>, <em>Routing Number: 225261187</em> — ready to paste
 				into a message. Fields with no value are left out.
 			</P>
+			<H3 id='view-next'>Previous and Next</H3>
+			<P>
+				Beside the breadcrumb, <strong>Prev</strong> and <strong>Next</strong> go through the records of the table you came
+				from. Filter, search or sort the table, open a record from it, and they follow just those records in that order;
+				opened with nothing filtered, they go through all of them, newest first. They fade when there’s no record on that
+				side, and the tab you have open stays open. The filters are kept in the page’s address, so a refresh or a shared
+				link carries on in the same list — and a record you change so that it no longer matches still lets you go on from
+				where it stood.
+			</P>
 			<H3 id='view-visibility'>Shown only when needed</H3>
 			<P>
 				Under the sections, <em>Sections shown only when needed</em> lets each section appear only when the record holds
