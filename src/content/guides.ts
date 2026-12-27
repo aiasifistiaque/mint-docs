@@ -270,6 +270,7 @@ export const GUIDES: Guide[] = [
 		topics: [
 			{ id: 'chatbot-key', title: 'AI and key' },
 			{ id: 'chatbot-knowledge', title: 'What it knows' },
+			{ id: 'hades-learn', title: 'Hades: learn from files and websites' },
 			{ id: 'chatbot-try', title: 'Trying it' },
 			{ id: 'chatbot-install', title: 'Putting it on your site' },
 			{ id: 'chatbot-cloudflare', title: 'Through Cloudflare' },

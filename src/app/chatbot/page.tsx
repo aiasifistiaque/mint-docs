@@ -12,6 +12,7 @@ const SECTIONS = [
 	{ id: 'chatbot-behaviour', title: 'How it behaves' },
 	{ id: 'chatbot-bubble', title: 'The chat button' },
 	{ id: 'chatbot-knowledge', title: 'What it knows' },
+	{ id: 'hades-learn', title: 'Hades: learn from files and websites' },
 	{ id: 'chatbot-try', title: 'Trying it' },
 	{ id: 'chatbot-leads', title: 'Leads and your team' },
 	{ id: 'chatbot-install', title: 'Putting it on your site' },
@@ -162,6 +163,45 @@ const Chatbot = () => (
 			<P>
 				<strong>See what the bot knows</strong> shows the exact text the bot reads, as it is saved now. A very large knowledge
 				base is trimmed to fit, and the dialog says so.
+			</P>
+		</Section>
+
+		<Section
+			id='hades-learn'
+			title='Hades: learn from files and websites'
+			lead='In the Hades panel, at the top of the Knowledge tab.'>
+			<P>
+				Hades reads a file or a website, then writes articles, questions with answers, and facts from it. He answers
+				customers from those. Reading is free. Writing takes credits.
+			</P>
+			<List
+				items={[
+					<>
+						<strong>Files</strong>: PDF, Word, Excel, CSV, JSON, text or an image, up to 20 MB each and 50 files in all.
+						Scans and photos are read too. Open the file and check <strong>What was read</strong>, then click{' '}
+						<strong>Generate knowledge</strong>.
+					</>,
+					<>
+						<strong>Websites</strong>: type the address and click <strong>Read website</strong>. Up to 10 websites, 1,000 pages
+						each. Pages the site’s robots.txt closes to robots are left out.
+					</>,
+				]}
+			/>
+			<P id='hades-learn-website'>
+				<strong>Choosing pages.</strong> Tick whole pages, folders or single sections of a page, then click{' '}
+				<strong>Generate knowledge</strong>. When the website changes, click <strong>Read again</strong>, then{' '}
+				<strong>Update knowledge</strong>. Only pages that changed are written again.
+			</P>
+			<P id='hades-learn-credits'>
+				<strong>Credits.</strong> Before anything is written you see about how many credits it takes, for three ways to write:
+				Standard, Better writing and Most careful. You pay for what it really takes. If it fails, it takes nothing. If you stop
+				it, you pay for what was written. It takes credits even when Hades chats on your own AI key. The credits in your plan
+				and what’s left are on the Knowledge tab and under <strong>Billing</strong>.
+			</P>
+			<P id='hades-learn-check'>
+				<strong>Checking what he learned.</strong> An entry with a number that isn’t in the text is marked, and Hades doesn’t use
+				it until you click <strong>It’s correct</strong>. Delete an entry you don’t want. Switch off{' '}
+				<strong>Hades answers from this</strong> to keep what he learned without using it.
 			</P>
 		</Section>
 
