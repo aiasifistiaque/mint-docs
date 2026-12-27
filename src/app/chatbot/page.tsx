@@ -44,6 +44,10 @@ const Chatbot = () => (
 				It runs on <strong>Mint AI</strong>, Mint’s own AI, with no key to add. Or use <strong>your own AI key</strong> from Claude,
 				ChatGPT or Gemini, so the answers are billed to your AI account.
 			</P>
+			<P>
+				AI &amp; key, Behaviour, Knowledge, Voice and Install are tabs on the Chatbot page. In the Hades panel each one is a page
+				of its own in the sidebar.
+			</P>
 			<Note>
 				The chatbot is turned on per project by Mint. Until it is, the page says it isn’t on yet. Ask us to turn it on for
 				your project.
@@ -196,7 +200,13 @@ const Chatbot = () => (
 				<strong>Credits.</strong> Before anything is written you see about how many credits it takes, for three ways to write:
 				Standard, Better writing and Most careful. You pay for what it really takes. If it fails, it takes nothing. If you stop
 				it, you pay for what was written. It takes credits even when Hades chats on your own AI key. The credits in your plan
-				and what’s left are on the Knowledge tab and under <strong>Billing</strong>.
+				and what’s left are on the Knowledge page and under <strong>Billing</strong>.
+			</P>
+			<P id='hades-usage'>
+				<strong>Usage.</strong> In the Hades panel, open the menu under your initials: <strong>Usage</strong> shows the credits
+				left. Click it for what used them in the last 30 days, day by day and by channel, and today’s answers and voice minutes
+				against their limits. Everyone whose role can set Hades up sees it. Credits belong to the organization, so all its Hades
+				use the same ones.
 			</P>
 			<P id='hades-learn-check'>
 				<strong>Checking what he learned.</strong> An entry with a number that isn’t in the text is marked, and Hades doesn’t use
@@ -396,6 +406,11 @@ const { reply } = await res.json();`}
 					</>,
 					<>Send the Page a message to test it. Each Page has its own Messenger and Instagram switches, and Disconnect.</>,
 					<>
+						<strong>Disconnect</strong> asks whether to delete the Page’s saved chats too. Leave it off and they stay in Chat
+						conversations. Tick it and the chats, their messages and the contact details on them are deleted for good, which
+						can’t be undone. Nothing is deleted on Facebook or Instagram. Your role needs permission to delete records.
+					</>,
+					<>
 						A Page belongs to one project. Connecting it in another project moves it there. If Facebook stops accepting a
 						Page (its admin left, changed their password or removed the app), you get a notification and a{' '}
 						<strong>Reconnect</strong> button.
@@ -541,7 +556,7 @@ const { reply } = await res.json();`}
 					</>,
 					<>
 						Each number has its own on switch, status, last message and Disconnect. <strong>Add another number</strong>{' '}
-						connects more.
+						connects more. Disconnect can delete the number’s saved chats too, the same way as for a Page.
 					</>,
 					<>
 						A number belongs to one project; connecting it in another project moves it there. If Meta stops accepting the
