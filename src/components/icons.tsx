@@ -41,6 +41,7 @@ import {
 	UserCircle as PhUserCircle,
 	WebhooksLogo as PhWebhooksLogo,
 	Lightning as PhLightning,
+	Megaphone as PhMegaphone,
 	FilePdf as PhFilePdf,
 	X as PhX,
 } from '@phosphor-icons/react/dist/ssr';
@@ -94,6 +95,7 @@ export const Table = make(PhTable, 'light');
 export const User = make(PhUserCircle, 'light');
 export const Webhooks = make(PhWebhooksLogo, 'light');
 export const Lightning = make(PhLightning, 'light');
+export const Megaphone = make(PhMegaphone, 'light');
 export const FilePdf = make(PhFilePdf, 'light');
 export const Report = make(PhClipboardText, 'light');
 export const Chat = make(PhChatCircleDots, 'light');

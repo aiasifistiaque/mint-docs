@@ -1,0 +1,538 @@
+import Guide from '@/components/docs/Guide';
+import { A, List, Note, P, Section, Terms } from '@/components/docs/prose';
+import { guideMeta } from '@/lib/seo';
+
+export const metadata = guideMeta('/marketing');
+
+/** SMS marketing (backend docs/marketing/EMAIL_SMS.md, ES-02…ES-09). Every section id is a GuideLink target in the panel. */
+
+const SECTIONS = [
+	{ id: 'marketing', title: 'What Marketing is' },
+	{ id: 'marketing-setup', title: 'Setting it up' },
+	{ id: 'marketing-bulksmsbd', title: 'Your BulkSMSBD account' },
+	{ id: 'marketing-business', title: 'Your business' },
+	{ id: 'marketing-turn-on', title: 'Turning it on' },
+	{ id: 'marketing-dashboard', title: 'The dashboard' },
+	{ id: 'marketing-contacts', title: 'Contacts' },
+	{ id: 'marketing-import', title: 'Importing a list' },
+	{ id: 'marketing-from-page', title: 'Bringing people in from a page' },
+	{ id: 'marketing-consent', title: 'Who agreed to hear from you' },
+	{ id: 'marketing-groups', title: 'Groups' },
+	{ id: 'marketing-auto-groups', title: 'Groups that fill themselves' },
+	{ id: 'marketing-campaigns', title: 'Making a campaign' },
+	{ id: 'marketing-who', title: 'Step 1: who gets it' },
+	{ id: 'marketing-message', title: 'Step 2: the message' },
+	{ id: 'marketing-details', title: 'Names and other details' },
+	{ id: 'marketing-count', title: 'How SMS are counted' },
+	{ id: 'marketing-when', title: 'Step 3: when it goes out' },
+	{ id: 'marketing-check', title: 'Step 4: check and send' },
+	{ id: 'marketing-report', title: 'The report' },
+	{ id: 'marketing-paused', title: 'Paused and stopped campaigns' },
+	{ id: 'marketing-calendar', title: 'The calendar' },
+	{ id: 'marketing-saved', title: 'Saved messages' },
+	{ id: 'marketing-stop', title: 'How people stop your messages' },
+	{ id: 'marketing-settings', title: 'Settings' },
+	{ id: 'marketing-roles', title: 'Who can do what' },
+	{ id: 'marketing-remove', title: 'Turning it off or removing it' },
+];
+
+const Marketing = () => (
+	<Guide
+		href='/marketing'
+		sections={SECTIONS}
+		open={{ href: '/projects', label: 'Open your projects' }}>
+		<Section
+			id='marketing'
+			title='What Marketing is'
+			lead='Send SMS campaigns to your customers, now or at a time you pick, and see how they did.'>
+			<P>
+				Marketing is a widget for your team. A project doesn’t have it until you add it, and once it’s on, a{' '}
+				<strong>Marketing</strong> section appears in the sidebar with a dashboard, campaigns, a calendar, contacts, groups, saved
+				messages and settings.
+			</P>
+			<P>
+				SMS works today, in Bangladesh, through BulkSMSBD. You open your own account with BulkSMSBD and pay it directly; MINT adds
+				nothing to the price.
+			</P>
+			<Note>Email campaigns, and SMS gateways for other countries, are coming. You’ll add them here later, with the same contacts and groups.</Note>
+		</Section>
+
+		<Section
+			id='marketing-setup'
+			title='Setting it up'
+			lead='About five minutes. For people who build in the project, or manage it.'>
+			<List
+				ordered
+				items={[
+					<>
+						Open <strong>Widgets</strong> in the sidebar (under API, or under Site in a website project), press <strong>Add a widget</strong> and choose <strong>Marketing</strong>.
+					</>,
+					<>Choose what to send. That’s SMS for now.</>,
+					<>
+						Choose the country you send to, then the gateway: the company that sends your SMS. Connect your account with it (
+						<A href='#marketing-bulksmsbd'>below</A>).
+					</>,
+					<>Send yourself one test SMS.</>,
+					<>Check your business name, time zone and sending hours, and turn it on.</>,
+				]}
+			/>
+			<P>It saves as you go, so you can close it and finish later from the Widgets page.</P>
+		</Section>
+
+		<Section
+			id='marketing-bulksmsbd'
+			title='Your BulkSMSBD account'
+			lead='Where to find the two things MINT asks for.'>
+			<List
+				ordered
+				items={[
+					<>
+						Open an account at <A href='https://bulksmsbd.com'>bulksmsbd.com</A> and recharge it. New accounts can start small.
+					</>,
+					<>
+						Get a <strong>sender ID</strong>, the number or name people see. A number is ready at once. A brand name takes a few
+						working days, and BulkSMSBD asks for your business papers.
+					</>,
+					<>
+						In your BulkSMSBD panel, open <strong>Developer / API</strong> and copy the <strong>API key</strong>. Copy the sender
+						ID from the Sender ID page, exactly as it’s written there.
+					</>,
+					<>
+						Paste both into MINT, type what BulkSMSBD charges you for one SMS, and press <strong>Connect BulkSMSBD</strong>. MINT
+						checks the key and shows your balance.
+					</>,
+				]}
+			/>
+			<P>
+				Your key is stored locked and is never shown again, not even to you. To change it, paste a new one in Marketing → Settings.
+			</P>
+			<Note>
+				BulkSMSBD only sends <strong>Bangla</strong> from a brand name sender. MINT reminds you if you write in English with one.
+			</Note>
+			<Terms
+				head={['If it says', 'Do this']}
+				rows={[
+					['BulkSMSBD doesn’t know this API key', 'Copy it again from Developer / API, the whole of it.'],
+					['The sender ID isn’t right', 'Copy it from the Sender ID page, and check there that it’s approved.'],
+					['BulkSMSBD is blocking our server', 'In its panel, switch off the IP check (IP whitelist), or ask its support to.'],
+					['Your account isn’t verified yet', 'Ask BulkSMSBD’s support to verify it.'],
+					['Your balance is too low, or has expired', 'Recharge your BulkSMSBD account, then try again.'],
+				]}
+			/>
+		</Section>
+
+		<Section
+			id='marketing-business'
+			title='Your business'
+			lead='Filled in from your project. Change what isn’t right.'>
+			<Terms
+				rows={[
+					['Business name', 'People see it on the page where they stop your messages.'],
+					['Time zone', 'Every time you pick in Marketing is in this time zone.'],
+					['Only send between', '9 am to 9 pm unless you change it. Anything due outside these hours waits for the next morning.'],
+					['Don’t send anyone more than one a day', 'People who got an SMS in the last 24 hours are left out of the next campaign.'],
+					['Most SMS in a month (in Settings)', 'A campaign that would go over it can’t be sent. Leave it empty for no limit.'],
+					[
+						'Word before the stop link (in Settings)',
+						'The short word at the end of every SMS. A Bangla word there turns every SMS into a Bangla one, which holds fewer characters.',
+					],
+				]}
+			/>
+		</Section>
+
+		<Section
+			id='marketing-turn-on'
+			title='Turning it on'>
+			<P>
+				<strong>Turn on Marketing</strong> works once your SMS account has sent a test, so the section never opens onto something that
+				can’t send. Nothing goes to your customers until you send a campaign yourself.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-dashboard'
+			title='The dashboard'
+			lead='The first page of the section. Choose the last 7, 30 or 90 days at the top.'>
+			<List
+				items={[
+					<>
+						<strong>Things to do</strong>, only when there are some: a low balance, a paused campaign, or someone asking
+						you to send theirs.
+					</>,
+					<>
+						<strong>Numbers</strong>: SMS sent and what they cost, how many people opened a link, how many stopped your SMS, how
+						many people you can text, and your balance. Each says how it compares with the same number of days before.
+					</>,
+					<>
+						<strong>Calendar</strong> and <strong>Coming up</strong>: what went out and what’s next.
+					</>,
+					<>
+						<strong>SMS sent each day</strong>, your <strong>last campaigns</strong>, the <strong>links</strong> people opened
+						most, and the <strong>groups</strong> that open them.
+					</>,
+				]}
+			/>
+			<P>A new section shows two things to do instead: add your contacts, and write an SMS.</P>
+		</Section>
+
+		<Section
+			id='marketing-contacts'
+			title='Contacts'
+			lead='The people your campaigns go to. Each person is here once, matched by their number, then their email.'>
+			<P>
+				Contacts are their own list. Stopping someone’s messages or deleting them here doesn’t change your Customers page or any other
+				page. There are three ways to add people:
+			</P>
+			<List
+				items={[
+					<>
+						<strong>Add contact</strong>: one person, typed in.
+					</>,
+					<>
+						<strong>Import</strong>: an Excel or CSV file, or a list you paste. See <A href='#marketing-import'>Importing a list</A>.
+					</>,
+					<>
+						<strong>Contacts from a page</strong> (under ⋯): people who are already in this project. See{' '}
+						<A href='#marketing-from-page'>Bringing people in from a page</A>.
+					</>,
+				]}
+			/>
+			<P>
+				Write numbers however you’re used to: 01712 345678, +880 1712-345678 and ০১৭১২৩৪৫৬৭৮ are the same person. Search and filter
+				the table, tick people to put them in a group, and open one to see every campaign they were sent. ⋯ also has{' '}
+				<strong>Download as CSV</strong>.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-import'
+			title='Importing a list'
+			lead='Three steps. Nothing is saved until you’ve seen what’s in it.'>
+			<List
+				ordered
+				items={[
+					<>
+						<strong>Your list.</strong> Choose an Excel (.xlsx) or CSV file, or paste a list with one person on each line. Cells
+						copied from Excel or Google Sheets work too.
+					</>,
+					<>
+						<strong>Columns.</strong> MINT guesses which column is the name, the phone number and the email. Check its guess. Any
+						other column, like City, can be kept as a detail to use in messages and groups.
+					</>,
+					<>
+						<strong>Check and add.</strong> You see how many people are new, already here, twice in the list, or can’t be used and
+						why. Put them in a group if you like, say if they agreed, and add them.
+					</>,
+				]}
+			/>
+			<P>
+				Excel often drops the 0 at the start of a mobile number. MINT puts it back. Importing a list twice doesn’t make anyone twice:
+				it fills in what’s new.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-from-page'
+			title='Bringing people in from a page'
+			lead='Customers, Leads, members: any page of this project with a phone number or an email.'>
+			<P>
+				Choose the page, check which field is the name, number and email, pick up to 10 more fields to keep, and say if these people
+				agreed. They become contacts, and <strong>new and changed records follow by themselves within half an hour</strong>. Press{' '}
+				<strong>Update now</strong> if you can’t wait.
+			</P>
+			<P>
+				You can do this for up to 10 pages. If you stop bringing people in from one, the contacts it brought stay; new records on that
+				page just won’t become contacts.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-consent'
+			title='Who agreed to hear from you'
+			lead='Only people who can get SMS are sent campaigns.'>
+			<Terms
+				head={['It says', 'What it means']}
+				rows={[
+					['Gets SMS', 'Campaigns go to them.'],
+					['Hasn’t agreed', 'They’re kept as a contact and left out of campaigns, until you say they agreed.'],
+					['Stopped', 'They pressed the stop link, or someone here switched them off. They’re left out of every campaign.'],
+				]}
+			/>
+			<P>
+				When you add people, MINT asks if they agreed to get messages from you. Say yes for customers and for people who signed up. If
+				you’re not sure, choose <strong>No, or I’m not sure</strong>.
+			</P>
+			<Note>
+				Someone who stopped stays stopped, even if they’re imported again, come in from a page, or are deleted and added back. You can
+				switch them on again from their own page, only if they asked you to.
+			</Note>
+		</Section>
+
+		<Section
+			id='marketing-groups'
+			title='Groups'
+			lead='A group is who a campaign goes to. Someone can be in as many as you like.'>
+			<P>
+				There are two kinds. With <strong>I’ll put people in it</strong>, you choose who’s in it: tick them in Contacts, or pick the
+				group while you import. With <strong>It fills itself</strong>, you write rules and MINT keeps it up to date.
+			</P>
+			<P>
+				Each group shows how many people it has and how many of them can get SMS. <strong>Send SMS</strong> beside it starts a campaign
+				to that group.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-auto-groups'
+			title='Groups that fill themselves'
+			lead='Rules like “City is Dhaka”. Whoever fits is in the group, today and later.'>
+			<P>
+				Choose whether people must fit every rule or any of them, and add up to 10. A rule can look at any detail you keep, when they
+				were added, where they came from, their last SMS, when they last opened a link, or another group. The dialog counts who fits
+				as you write.
+			</P>
+			<P>
+				If a campaign is scheduled, the group is worked out when it <strong>starts</strong>, so people who joined in the meantime get
+				it too.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-campaigns'
+			title='Making a campaign'
+			lead='Four steps: who, message, when, check and send.'>
+			<P>
+				Press <strong>New campaign</strong>. It saves by itself as a draft, so you can leave and come back, and move between the steps
+				in any order. Campaigns lists all of them: drafts, scheduled, sending, paused and sent.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-who'
+			title='Step 1: who gets it'>
+			<P>
+				<strong>Everyone</strong> is all your contacts who can get SMS. <strong>Some groups</strong> lets you pick one or more; someone
+				in two of them still gets it once. <strong>Leave a group out</strong> keeps people out, like those who already bought.
+			</P>
+			<P>
+				The box beside it says how many people that is, and who’s left out and why: no number, hasn’t agreed, stopped your SMS, or got
+				one in the last 24 hours.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-message'
+			title='Step 2: the message'
+			lead='Write in Bangla or English. The phone shows it as people will get it.'>
+			<List
+				items={[
+					<>
+						<strong>Add their name</strong> puts each person’s own name in. See{' '}
+						<A href='#marketing-details'>Names and other details</A>.
+					</>,
+					<>
+						<strong>Use a saved message</strong> starts from one of yours, or from a ready-made one in Bangla or English.
+					</>,
+					<>
+						<strong>Paste a web address</strong> starting with https:// and it’s sent as a short link. You’ll see how many people
+						opened it.
+					</>,
+					<>
+						<strong>Send me a test</strong> sends one real SMS to your phone, exactly as people get it.
+					</>,
+				]}
+			/>
+			<P>
+				A line to stop your messages is added to the end by itself. It’s in the preview and in the count. Say who you are in the message:
+				people see a number, not your name, unless your sender ID is a brand name.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-details'
+			title='Names and other details'>
+			<P>
+				Press <strong>Add their name</strong> and choose first name, full name, or any detail you keep, like City. It’s written as{' '}
+				<em>{'{{firstName|there}}'}</em>: the word after the line is used for people who don’t have one, so “Hi{' '}
+				{'{{firstName|there}}'}” becomes “Hi Nadia” or “Hi there”. Change that word to anything you like.
+			</P>
+			<P>First names skip Md., Mr, Dr and the like, so Md. Rahim Uddin is “Rahim”.</P>
+		</Section>
+
+		<Section
+			id='marketing-count'
+			title='How SMS are counted'
+			lead='A phone network bills by the SMS, and a long message is several SMS.'>
+			<Terms
+				head={['Your message', 'How much fits']}
+				rows={[
+					['English letters and plain signs', '160 characters in one SMS. In a longer message, 153 in each.'],
+					['Bangla, or any special sign or emoji', '70 characters in one SMS. In a longer message, 67 in each.'],
+				]}
+			/>
+			<P>
+				One special sign is enough to turn an English message into the 70 kind. The usual ones are curly quotes (“ ” ’), long dashes and
+				৳. MINT spots them, and <strong>Use plain signs</strong> swaps them in one press.
+			</P>
+			<P>
+				Under the box you see words, characters, and how many SMS each person’s message is. The Check step counts again with everyone’s
+				real name in it, so the total there is the exact one. The most is 6 SMS for one message.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-when'
+			title='Step 3: when it goes out'>
+			<P>
+				<strong>Now</strong> sends as soon as you press Send, with a minute to undo it. <strong>Later</strong> is any day and time in the
+				next year, in your project’s time zone.
+			</P>
+			<P>
+				A time outside your sending hours is moved to the next morning, and the page tells you so. A big campaign that isn’t done when the
+				hours end carries on the next morning.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-check'
+			title='Step 4: check and send'
+			lead='Everything on one page before it costs anything.'>
+			<P>
+				You see how many people get it and who’s left out, the message, how many SMS that is in all, about what it costs, your balance,
+				when it starts and about when it’s done. If something’s missing, it says what, with a button that takes you there.
+			</P>
+			<P>
+				The cost is worked out from the price you typed in Settings. BulkSMSBD’s own bill is the real one. For over 1,000 people, you type
+				the number of people before it sends.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-report'
+			title='The report'
+			lead='Open a campaign to see how it’s going, or how it went.'>
+			<Terms
+				head={['Number', 'What it means']}
+				rows={[
+					['Sent', 'BulkSMSBD took the SMS. It doesn’t tell MINT whether each phone got it.'],
+					['Opened a link', 'People who opened a link in the message. Previews made by phones and apps aren’t counted.'],
+					['Stopped your SMS', 'People who used the stop link in this campaign.'],
+					['Didn’t go', 'With the reasons below, in words: a wrong number, or a message that got too long with someone’s name in it.'],
+					[
+						'Not sure',
+						'BulkSMSBD didn’t answer, so MINT can’t tell if these went out. They’re never sent again by themselves, so nobody gets it twice. Its panel shows if they did.',
+					],
+				]}
+			/>
+			<P>
+				Press a number to see the people behind it. <strong>Send a copy</strong> makes a new draft with the same message and groups.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-paused'
+			title='Paused and stopped campaigns'>
+			<P>
+				You can <strong>pause</strong> a campaign that’s waiting or sending, and carry it on later: it goes on from where it was, and nobody
+				gets it twice. <strong>Stop</strong> ends it; what was sent stays sent.
+			</P>
+			<P>MINT pauses one by itself, tells you why and notifies you when:</P>
+			<List
+				items={[
+					'your BulkSMSBD balance runs out,',
+					'your key or sender ID stops working,',
+					'BulkSMSBD doesn’t answer for a while,',
+					'one in ten of the first 200 or more SMS fail,',
+					'your monthly limit is reached,',
+					'or Marketing is turned off.',
+				]}
+			/>
+			<P>Fix what it says, then press Carry on.</P>
+		</Section>
+
+		<Section
+			id='marketing-calendar'
+			title='The calendar'
+			lead='What went out, and what’s coming, by month or week.'>
+			<P>
+				Press a day to start a campaign on it, and a campaign to open it. On a computer, drag a draft or a scheduled campaign to another
+				day; it keeps its time. On a phone it’s a list, and you move one from its own page.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-saved'
+			title='Saved messages'
+			lead='Messages you use again and again.'>
+			<P>
+				Write one here, or press <strong>Save this message</strong> while you make a campaign. Below yours are ready-made ones for offers,
+				new arrivals, Eid, holidays and more, in Bangla and English: press <strong>Use this</strong>, change the parts in [brackets], and
+				save it as yours. MINT won’t send one with a blank like [shop name] still in it.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-stop'
+			title='How people stop your messages'
+			lead='Every campaign SMS ends with a short stop link. You can’t take it out.'>
+			<P>
+				In Bangladesh people can’t answer these SMS, so “reply STOP” wouldn’t work. The link opens a small page with your business name, in
+				Bangla and English, with one button. After that they’re left out of every SMS campaign from this project, including one that’s
+				already on its way. The same page lets them change their mind.
+			</P>
+			<P>
+				It only stops campaigns. Messages about something they ordered, like the ones your store sends, aren’t touched. The links keep
+				working if you turn Marketing off or remove it.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-settings'
+			title='Settings'
+			lead='The same things as in set-up, to change later.'>
+			<P>
+				Your SMS account with its balance, a test, the price of one SMS, your business and your sending hours. After you change the key or
+				the sender ID, send one more test before the next campaign.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-roles'
+			title='Who can do what'
+			lead='Three permissions, given to a role in your organization.'>
+			<Terms
+				head={['Permission', 'What it allows']}
+				rows={[
+					['See marketing', 'The dashboard, campaigns, contacts and their results.'],
+					['Write campaigns', 'Prepare campaigns, and add or change contacts and groups.'],
+					['Send campaigns', 'Send and schedule campaigns, which costs the business money.'],
+				]}
+			/>
+			<P>
+				People who manage the project have all three. Someone who can write but not send presses <strong>Ask to send it</strong> on the
+				last step, and those who can send get a notification. Setting Marketing up needs Build or Manage projects. See{' '}
+				<A href='/organization#roles'>roles</A>.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-remove'
+			title='Turning it off or removing it'
+			lead='From the Widgets page, or the bottom of Marketing → Settings.'>
+			<Terms
+				head={['Choice', 'What happens']}
+				rows={[
+					['Turn off', 'The section goes from the sidebar and nothing is sent. Scheduled campaigns are paused. Turn it on again any time.'],
+					['Remove', 'Scheduled campaigns are cancelled. Contacts, past campaigns and who stopped are kept in case you add it again.'],
+					[
+						'Delete all marketing data',
+						'Offered after you remove it. Every contact, group, campaign and report goes for good, with the list of who stopped, and the links in SMS you already sent stop working.',
+					],
+				]}
+			/>
+			<P>Both of the first two name the campaigns they’d stop before you press the button.</P>
+		</Section>
+	</Guide>
+);
+
+export default Marketing;

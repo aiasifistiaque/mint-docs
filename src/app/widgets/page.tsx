@@ -65,6 +65,10 @@ const Widgets = () => (
 				<em>Edit</em> (the same steps again, without picking the widget) and <em>Remove</em>. Removing takes it off your site
 				at once and puts its settings back to the defaults; you can add it again any time.
 			</P>
+			<P>
+				The same page has <strong>Marketing</strong>, a widget for your team instead of your website: it adds SMS campaigns, contacts
+				and a dashboard to the panel. See <A href='/marketing'>SMS marketing</A>.
+			</P>
 			<Note>
 				A selling widget can be added before the Shop is set up. It’s added switched off, with a note saying what’s missing;
 				switch it on once the Shop is saved.
