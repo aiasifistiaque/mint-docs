@@ -105,6 +105,7 @@ const Marketing = () => (
 			/>
 			<P>
 				Your key is stored locked and is never shown again, not even to you. To change it, paste a new one in Marketing → Settings.
+				If the new one doesn’t work, MINT says so and keeps using the old one.
 			</P>
 			<Note>
 				BulkSMSBD only sends <strong>Bangla</strong> from a brand name sender. MINT reminds you if you write in English with one.
