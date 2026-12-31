@@ -31,6 +31,10 @@ const SECTIONS = [
 	{ id: 'marketing-paused', title: 'Paused and stopped campaigns' },
 	{ id: 'marketing-calendar', title: 'The calendar' },
 	{ id: 'marketing-saved', title: 'Saved messages' },
+	{ id: 'marketing-emails', title: 'Saved emails' },
+	{ id: 'marketing-designer', title: 'Designing an email' },
+	{ id: 'marketing-email-preview', title: 'Preview and test' },
+	{ id: 'marketing-brand', title: 'Your brand in emails' },
 	{ id: 'marketing-stop', title: 'How people stop your messages' },
 	{ id: 'marketing-settings', title: 'Settings' },
 	{ id: 'marketing-roles', title: 'Who can do what' },
@@ -496,6 +500,102 @@ const Marketing = () => (
 				Write one here, or press <strong>Save this message</strong> while you make a campaign. Below yours are ready-made ones for offers,
 				new arrivals, Eid, holidays and more, in Bangla and English: press <strong>Use this</strong>, change the parts in [brackets], and
 				save it as yours. MINT won’t send one with a blank like [shop name] still in it.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-emails'
+			title='Saved emails'
+			lead='For projects that send email. Marketing → Templates keeps your emails, ready to use again.'>
+			<P>Press <strong>New email</strong> and choose how to start:</P>
+			<Terms
+				rows={[
+					['Quick email', 'Type a subject, a heading and your message. Add a picture and a button if you like. Your logo, colours and footer are added for you.'],
+					['A ready design', 'Twelve of them, in English and Bangla: an offer, new arrivals, a newsletter, an event, Eid, Pohela Boishakh, New Year, thank you, a reminder, we miss you, welcome and news. Change the parts in [brackets].'],
+					['One of yours', 'Starts from a copy, so the first one stays as it is.'],
+					['Blank', 'Your logo, a heading and some text.'],
+				]}
+			/>
+			<P>
+				However you start, you can change everything in <A href='#marketing-designer'>the designer</A>.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-designer'
+			title='Designing an email'
+			lead='You write on the email itself. It saves by itself as you go.'>
+			<List
+				items={[
+					<>
+						<strong>Change words:</strong> click them and type. The bar above makes them bold, a list, a link or another colour.
+					</>,
+					<>
+						<strong>Add their name:</strong> it shows as a small label, and each person gets their own name there. Click the label to write
+						what people whose name you don’t know should see, like “there”.
+					</>,
+					<>
+						<strong>Add something:</strong> drag it from the left to where you want it. A blue line shows where it lands. Or click it, and it
+						goes under what you picked.
+					</>,
+					<>
+						<strong>Move or copy:</strong> click a block and use the small buttons on it, or drag it by its handle.
+					</>,
+					<>
+						<strong>Side by side:</strong> drag in two or three columns and put blocks in them. On a phone they go under each other.
+					</>,
+					<>
+						<strong>Pictures:</strong> pick one from your images or upload it. Write what it shows, because many people’s email hides pictures
+						until they press a button.
+					</>,
+					<>
+						<strong>Products:</strong> if your project is a store, choose them from it. The email keeps the price of that moment, so choose
+						them again if a price changes before you send.
+					</>,
+					<>
+						<strong>Undo:</strong> the arrows at the top, or Ctrl+Z (⌘Z on a Mac).
+					</>,
+				]}
+			/>
+			<P>
+				On the right you change what you picked. Click beside the email to change its font, width and colours for this email only. A colour
+				from your brand, or its light tint, changes along when you change your brand.
+			</P>
+			<Note>
+				If someone else changes the same email while you have it open, MINT asks you which of the two to keep. On a phone, <strong>Add</strong>{' '}
+				and the settings open from the bottom.
+			</Note>
+		</Section>
+
+		<Section
+			id='marketing-email-preview'
+			title='Preview and test'
+			lead='The email itself, as it will be sent: on a computer, on a phone, or as plain text.'>
+			<P>
+				Choose one of your contacts to see it with their name. Beside it is what’s missing. <strong>To do before you send</strong> has to be
+				fixed, like a button that goes nowhere or a [blank] still in the text. <strong>Worth a look</strong> is advice. Press{' '}
+				<strong>Show me</strong> to go to the block it’s about.
+			</P>
+			<P>
+				Send yourself a test too, and open it on your phone. Gmail, Outlook and other apps each show an email a little differently.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-brand'
+			title='Your brand in emails'
+			lead='Marketing → Templates → Brand. Set it once, and every email comes in your look.'>
+			<Terms
+				rows={[
+					['Logo and colours', 'They start as your project’s own email design. Change only what you want different here. Reset takes the project’s back.'],
+					['Your website', 'Where the logo goes, and where new buttons go until you change them.'],
+					['Your product page (stores)', 'The address of one product on your website, with {id} or {slug} where the product’s own part is. With it, products you pick get their link.'],
+					['Your social pages', 'Put into the social links block for you.'],
+					['Footer', 'Your business name and address, why people get the email, and the unsubscribe link. Every email ends with these.'],
+				]}
+			/>
+			<P>
+				Saved emails follow your brand too, except for colours you changed in one of them.
 			</P>
 		</Section>
 
