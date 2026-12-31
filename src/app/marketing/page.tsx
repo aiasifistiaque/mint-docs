@@ -4,7 +4,7 @@ import { guideMeta } from '@/lib/seo';
 
 export const metadata = guideMeta('/marketing');
 
-/** SMS marketing (backend docs/marketing/EMAIL_SMS.md, ES-02…ES-09). Every section id is a GuideLink target in the panel. */
+/** SMS and email marketing (backend docs/marketing/EMAIL_SMS.md, ES-02…ES-13). Every section id is a GuideLink target in the panel. */
 
 const SECTIONS = [
 	{ id: 'marketing', title: 'What Marketing is' },
@@ -22,12 +22,14 @@ const SECTIONS = [
 	{ id: 'marketing-auto-groups', title: 'Groups that fill themselves' },
 	{ id: 'marketing-campaigns', title: 'Making a campaign' },
 	{ id: 'marketing-who', title: 'Step 1: who gets it' },
-	{ id: 'marketing-message', title: 'Step 2: the message' },
+	{ id: 'marketing-message', title: 'Step 2: an SMS' },
+	{ id: 'marketing-email-campaign', title: 'Step 2: an email' },
 	{ id: 'marketing-details', title: 'Names and other details' },
 	{ id: 'marketing-count', title: 'How SMS are counted' },
 	{ id: 'marketing-when', title: 'Step 3: when it goes out' },
 	{ id: 'marketing-check', title: 'Step 4: check and send' },
-	{ id: 'marketing-report', title: 'The report' },
+	{ id: 'marketing-report', title: 'The report of an SMS' },
+	{ id: 'marketing-email-report', title: 'The report of an email' },
 	{ id: 'marketing-paused', title: 'Paused and stopped campaigns' },
 	{ id: 'marketing-calendar', title: 'The calendar' },
 	{ id: 'marketing-saved', title: 'Saved messages' },
@@ -35,7 +37,8 @@ const SECTIONS = [
 	{ id: 'marketing-designer', title: 'Designing an email' },
 	{ id: 'marketing-email-preview', title: 'Preview and test' },
 	{ id: 'marketing-brand', title: 'Your brand in emails' },
-	{ id: 'marketing-stop', title: 'How people stop your messages' },
+	{ id: 'marketing-stop', title: 'How people stop your SMS' },
+	{ id: 'marketing-unsubscribe', title: 'How people unsubscribe from your emails' },
 	{ id: 'marketing-settings', title: 'Settings' },
 	{ id: 'marketing-roles', title: 'Who can do what' },
 	{ id: 'marketing-remove', title: 'Turning it off or removing it' },
@@ -49,17 +52,28 @@ const Marketing = () => (
 		<Section
 			id='marketing'
 			title='What Marketing is'
-			lead='Send SMS campaigns to your customers, now or at a time you pick, and see how they did.'>
+			lead='Send emails and SMS to your customers, now or at a time you pick, and see how they did.'>
 			<P>
 				Marketing is a widget for your team. A project doesn’t have it until you add it, and once it’s on, a{' '}
-				<strong>Marketing</strong> section appears in the sidebar with a dashboard, campaigns, a calendar, contacts, groups, saved
-				messages and settings.
+				<strong>Marketing</strong> section appears in the sidebar with a dashboard, campaigns, a calendar, contacts, groups,
+				templates and settings.
 			</P>
 			<P>
-				SMS works today, in Bangladesh, through BulkSMSBD. You open your own account with BulkSMSBD and pay it directly; MINT adds
-				nothing to the price.
+				Send email, SMS or both. You only see what you chose, and you can add the other one later in Settings; contacts and groups are
+				the same for both.
 			</P>
-			<Note>Email campaigns, and SMS gateways for other countries, are coming. You’ll add them here later, with the same contacts and groups.</Note>
+			<List
+				items={[
+					<>
+						<strong>Email</strong> goes out from your own email account, to any country. It costs nothing extra here.
+					</>,
+					<>
+						<strong>SMS</strong> works in Bangladesh, through BulkSMSBD. You open your own account with BulkSMSBD and pay it directly; MINT
+						adds nothing to the price.
+					</>,
+				]}
+			/>
+			<Note>SMS gateways for other countries are coming.</Note>
 		</Section>
 
 		<Section
@@ -72,12 +86,14 @@ const Marketing = () => (
 					<>
 						Open <strong>Widgets</strong> in the sidebar (under API, or under Site in a website project), press <strong>Add a widget</strong> and choose <strong>Marketing</strong>.
 					</>,
-					<>Choose what to send. That’s SMS for now.</>,
+					<>Choose what to send: SMS and email, only email, or only SMS.</>,
 					<>
-						Choose the country you send to, then the gateway: the company that sends your SMS. Connect your account with it (
-						<A href='#marketing-bulksmsbd'>below</A>).
+						For email, choose the account your emails come from and send yourself a test (<A href='#marketing-email-account'>below</A>).
 					</>,
-					<>Send yourself one test SMS.</>,
+					<>
+						For SMS, choose the country you send to, then the gateway: the company that sends your SMS. Connect your account with it (
+						<A href='#marketing-bulksmsbd'>below</A>) and send yourself one test SMS.
+					</>,
 					<>Check your business name, time zone and sending hours, and turn it on.</>,
 				]}
 			/>
@@ -130,7 +146,7 @@ const Marketing = () => (
 		<Section
 			id='marketing-email-account'
 			title='Your email account'
-			lead='For email campaigns, which are coming. Which address they come from, and how many it may send.'>
+			lead='Which address your campaigns come from, and how many it may send.'>
 			<List
 				ordered
 				items={[
@@ -143,7 +159,8 @@ const Marketing = () => (
 						See if your emails <A href='/email#email-domain'>will reach the inbox</A>, and add what’s missing.
 					</>,
 					<>
-						Check how many emails an hour and a day the account may send. A big campaign is spread out to stay under that. For thousands of
+						Check how many emails an hour and a day the account may send. A big campaign is spread out to stay under that, and the last
+						tenth is kept for your order emails and password resets. For thousands of
 						people, connect <A href='/email#email-big-lists'>a service made for big lists</A>.
 					</>,
 				]}
@@ -159,10 +176,10 @@ const Marketing = () => (
 			lead='Filled in from your project. Change what isn’t right.'>
 			<Terms
 				rows={[
-					['Business name', 'People see it on the page where they stop your messages.'],
+					['Business name and address', 'People see them at the bottom of every email, and on the page where they stop your messages.'],
 					['Time zone', 'Every time you pick in Marketing is in this time zone.'],
-					['Only send between', '9 am to 9 pm unless you change it. Anything due outside these hours waits for the next morning.'],
-					['Don’t send anyone more than one a day', 'People who got an SMS in the last 24 hours are left out of the next campaign.'],
+					['Only send between', 'For SMS: 9 am to 9 pm unless you change it. Anything due outside these hours waits for the next morning. Emails go out at any hour.'],
+					['Don’t send anyone more than one a day', 'People who got an SMS in the last 24 hours are left out of the next SMS campaign, and the same for emails.'],
 					['Most SMS in a month (in Settings)', 'A campaign that would go over it can’t be sent. Leave it empty for no limit.'],
 					[
 						'Word before the stop link (in Settings)',
@@ -176,7 +193,7 @@ const Marketing = () => (
 			id='marketing-turn-on'
 			title='Turning it on'>
 			<P>
-				<strong>Turn on Marketing</strong> works once your SMS account has sent a test, so the section never opens onto something that
+				<strong>Turn on Marketing</strong> works once each account you chose has sent a test, so the section never opens onto something that
 				can’t send. Nothing goes to your customers until you send a campaign yourself.
 			</P>
 		</Section>
@@ -192,19 +209,20 @@ const Marketing = () => (
 						you to send theirs.
 					</>,
 					<>
-						<strong>Numbers</strong>: SMS sent and what they cost, how many people opened a link, how many stopped your SMS, how
-						many people you can text, and your balance. Each says how it compares with the same number of days before.
+						<strong>Numbers</strong>. For email: how many were sent and opened, how many people clicked a link or unsubscribed, and how
+						many you can email. For SMS: how many were sent and what they cost, how many people opened a link or stopped your SMS, how many
+						you can text, and your balance. Most say how they compare with the same number of days before.
 					</>,
 					<>
 						<strong>Calendar</strong> and <strong>Coming up</strong>: what went out and what’s next.
 					</>,
 					<>
-						<strong>SMS sent each day</strong>, your <strong>last campaigns</strong>, the <strong>links</strong> people opened
+						<strong>What was sent each day</strong>, your <strong>last campaigns</strong>, the <strong>links</strong> people opened
 						most, and the <strong>groups</strong> that open them.
 					</>,
 				]}
 			/>
-			<P>A new section shows two things to do instead: add your contacts, and write an SMS.</P>
+			<P>A new section shows two things to do instead: add your contacts, and write your first campaign.</P>
 		</Section>
 
 		<Section
@@ -281,13 +299,16 @@ const Marketing = () => (
 		<Section
 			id='marketing-consent'
 			title='Who agreed to hear from you'
-			lead='Only people who can get SMS are sent campaigns.'>
+			lead='Each contact says it for SMS and for email, separately.'>
 			<Terms
 				head={['It says', 'What it means']}
 				rows={[
 					['Gets SMS', 'Campaigns go to them.'],
 					['Hasn’t agreed', 'They’re kept as a contact and left out of campaigns, until you say they agreed.'],
-					['Stopped', 'They pressed the stop link, or someone here switched them off. They’re left out of every campaign.'],
+					['Stopped', 'They pressed the stop link in an SMS, or someone here switched them off. No SMS campaign goes to them.'],
+					['Gets email', 'Email campaigns go to them.'],
+					['Unsubscribed', 'They unsubscribed, or someone here switched them off. No email campaign goes to them.'],
+					['Wrong address', 'Their mail server said there’s no such address. Correct it on their page, and they get email again.'],
 				]}
 			/>
 			<P>
@@ -295,7 +316,7 @@ const Marketing = () => (
 				you’re not sure, choose <strong>No, or I’m not sure</strong>.
 			</P>
 			<Note>
-				Someone who stopped stays stopped, even if they’re imported again, come in from a page, or are deleted and added back. You can
+				Someone who stopped or unsubscribed stays that way, even if they’re imported again, come in from a page, or are deleted and added back. You can
 				switch them on again from their own page, only if they asked you to.
 			</Note>
 		</Section>
@@ -309,8 +330,8 @@ const Marketing = () => (
 				group while you import. With <strong>It fills itself</strong>, you write rules and MINT keeps it up to date.
 			</P>
 			<P>
-				Each group shows how many people it has and how many of them can get SMS. <strong>Send SMS</strong> beside it starts a campaign
-				to that group.
+				Each group shows how many people it has and how many of them can get SMS or email. <strong>Send</strong> beside it starts a
+				campaign to that group.
 			</P>
 		</Section>
 
@@ -320,7 +341,7 @@ const Marketing = () => (
 			lead='Rules like “City is Dhaka”. Whoever fits is in the group, today and later.'>
 			<P>
 				Choose whether people must fit every rule or any of them, and add up to 10. A rule can look at any detail you keep, when they
-				were added, where they came from, their last SMS, when they last opened a link, or another group. The dialog counts who fits
+				were added, where they came from, their last SMS or email, when they last opened an email or a link, or another group. The dialog counts who fits
 				as you write.
 			</P>
 			<P>
@@ -332,9 +353,9 @@ const Marketing = () => (
 		<Section
 			id='marketing-campaigns'
 			title='Making a campaign'
-			lead='Four steps: who, message, when, check and send.'>
+			lead='Four steps: who, the message or email, when, check and send.'>
 			<P>
-				Press <strong>New campaign</strong>. It saves by itself as a draft, so you can leave and come back, and move between the steps
+				Press <strong>New campaign</strong>, and choose Email or SMS if you send both. It saves by itself as a draft, so you can leave and come back, and move between the steps
 				in any order. Campaigns lists all of them: drafts, scheduled, sending, paused and sent.
 			</P>
 		</Section>
@@ -343,18 +364,18 @@ const Marketing = () => (
 			id='marketing-who'
 			title='Step 1: who gets it'>
 			<P>
-				<strong>Everyone</strong> is all your contacts who can get SMS. <strong>Some groups</strong> lets you pick one or more; someone
+				<strong>Everyone</strong> is all your contacts who can get it. <strong>Some groups</strong> lets you pick one or more; someone
 				in two of them still gets it once. <strong>Leave a group out</strong> keeps people out, like those who already bought.
 			</P>
 			<P>
-				The box beside it says how many people that is, and who’s left out and why: no number, hasn’t agreed, stopped your SMS, or got
-				one in the last 24 hours.
+				The box beside it says how many people that is, and who’s left out and why: no number or email, hasn’t agreed, stopped or
+				unsubscribed, or got one in the last 24 hours.
 			</P>
 		</Section>
 
 		<Section
 			id='marketing-message'
-			title='Step 2: the message'
+			title='Step 2: an SMS'
 			lead='Write in Bangla or English. The phone shows it as people will get it.'>
 			<List
 				items={[
@@ -378,6 +399,39 @@ const Marketing = () => (
 				A line to stop your messages is added to the end by itself. It’s in the preview and in the count. Say who you are in the message:
 				people see a number, not your name, unless your sender ID is a brand name.
 			</P>
+		</Section>
+
+		<Section
+			id='marketing-email-campaign'
+			title='Step 2: an email'
+			lead='Choose how to start, then write the subject and change the email.'>
+			<List
+				ordered
+				items={[
+					<>
+						<strong>Start</strong> from a quick email, a ready design, one of your saved emails, or blank. They’re the same ways as in{' '}
+						<A href='#marketing-emails'>Saved emails</A>. The campaign gets its own copy, so changing it doesn’t change your saved one.
+					</>,
+					<>
+						<strong>Subject:</strong> what people see first. Phones show about 40 characters of it. You can add their name.
+					</>,
+					<>
+						<strong>Preview line:</strong> the words the inbox shows after the subject. Left empty, it shows the first words of the email.
+					</>,
+					<>
+						<strong>Edit the email</strong> opens <A href='#marketing-designer'>the designer</A>. Press Done to come back here.
+					</>,
+					<>
+						<strong>See it as they do</strong> shows it with a real contact’s name, and <strong>Send me a test</strong> sends it to you.
+						Open it on your phone before it goes to everyone.
+					</>,
+				]}
+			/>
+			<P>
+				<strong>Save as a template</strong> keeps the email to use again. <strong>Start from another</strong> puts a different one in its
+				place.
+			</P>
+			<Note>If someone else changes the same campaign while you have it open, MINT asks you which of the two to keep.</Note>
 		</Section>
 
 		<Section
@@ -420,28 +474,35 @@ const Marketing = () => (
 				next year, in your project’s time zone.
 			</P>
 			<P>
-				A time outside your sending hours is moved to the next morning, and the page tells you so. A big campaign that isn’t done when the
+				An SMS outside your sending hours is moved to the next morning, and the page tells you so. A big campaign that isn’t done when the
 				hours end carries on the next morning.
+			</P>
+			<P>
+				Emails go out at any hour. A big one takes a while, because your email account may only send so many an hour. The last step says
+				about when the last one goes out.
 			</P>
 		</Section>
 
 		<Section
 			id='marketing-check'
 			title='Step 4: check and send'
-			lead='Everything on one page before it costs anything.'>
+			lead='Everything on one page before anyone gets it.'>
 			<P>
-				You see how many people get it and who’s left out, the message, how many SMS that is in all, about what it costs, your balance,
-				when it starts and about when it’s done. If something’s missing, it says what, with a button that takes you there.
+				You see how many people get it and who’s left out, what you’re sending, when it starts and about when it’s done. If something’s
+				missing, like a [blank] still in the text or a button that goes nowhere, it says what, with a button that takes you there.
 			</P>
 			<P>
-				The cost is worked out from the price you typed in Settings. BulkSMSBD’s own bill is the real one. For over 1,000 people, you type
+				For an email, it also tells you if your address may land in spam, and what to add.
+			</P>
+			<P>
+				For SMS, it shows how many there are in all, about what they cost, and your balance. The cost is worked out from the price you typed in Settings. BulkSMSBD’s own bill is the real one. For over 1,000 people, you type
 				the number of people before it sends.
 			</P>
 		</Section>
 
 		<Section
 			id='marketing-report'
-			title='The report'
+			title='The report of an SMS'
 			lead='Open a campaign to see how it’s going, or how it went.'>
 			<Terms
 				head={['Number', 'What it means']}
@@ -462,6 +523,27 @@ const Marketing = () => (
 		</Section>
 
 		<Section
+			id='marketing-email-report'
+			title='The report of an email'
+			lead='The same page, with what emails can tell you.'>
+			<Terms
+				head={['Number', 'What it means']}
+				rows={[
+					['Sent', 'Your email account took the email. A few can still come back later, to that account’s own inbox.'],
+					['Opened', 'About right, never exact. Some apps, like Apple Mail, open every email by themselves, and others hide it.'],
+					['Clicked a link', 'People who pressed a link or button. This one is sure. Below it, each link has its own count.'],
+					['Unsubscribed', 'People who unsubscribed from this email.'],
+					['Didn’t go', 'With the reasons below. If there’s no such address, that contact is marked Wrong address and left out from then on.'],
+					['Not sure', 'Your email server stopped answering partway, so MINT can’t tell if these went out. They’re never sent again by themselves, so nobody gets it twice.'],
+				]}
+			/>
+			<P>
+				<strong>See the email</strong> shows it as it was sent. <strong>Send a copy</strong> makes a new draft with the same email and
+				groups.
+			</P>
+		</Section>
+
+		<Section
 			id='marketing-paused'
 			title='Paused and stopped campaigns'>
 			<P>
@@ -474,12 +556,17 @@ const Marketing = () => (
 					'your BulkSMSBD balance runs out,',
 					'your key or sender ID stops working,',
 					'BulkSMSBD doesn’t answer for a while,',
-					'one in ten of the first 200 or more SMS fail,',
-					'your monthly limit is reached,',
+					'your email server turns emails down, or doesn’t answer for a while,',
+					'your email account hasn’t let MINT send for a day,',
+					'one in ten of the first 200 or more fail,',
+					'your monthly SMS limit is reached,',
 					'or Marketing is turned off.',
 				]}
 			/>
 			<P>Fix what it says, then press Carry on.</P>
+			<P>
+				Reaching your email account’s limit for the hour or the day isn’t a problem: the campaign says so, waits, and carries on by itself.
+			</P>
 		</Section>
 
 		<Section
@@ -488,7 +575,8 @@ const Marketing = () => (
 			lead='What went out, and what’s coming, by month or week.'>
 			<P>
 				Press a day to start a campaign on it, and a campaign to open it. On a computer, drag a draft or a scheduled campaign to another
-				day; it keeps its time. On a phone it’s a list, and you move one from its own page.
+				day; it keeps its time. If you send both,
+				emails and SMS have their own colour and drafts have a dashed line. On a phone it’s a list, and you move one from its own page.
 			</P>
 		</Section>
 
@@ -601,7 +689,7 @@ const Marketing = () => (
 
 		<Section
 			id='marketing-stop'
-			title='How people stop your messages'
+			title='How people stop your SMS'
 			lead='Every campaign SMS ends with a short stop link. You can’t take it out.'>
 			<P>
 				In Bangladesh people can’t answer these SMS, so “reply STOP” wouldn’t work. The link opens a small page with your business name, in
@@ -615,12 +703,31 @@ const Marketing = () => (
 		</Section>
 
 		<Section
+			id='marketing-unsubscribe'
+			title='How people unsubscribe from your emails'
+			lead='Every campaign email has an unsubscribe link at the bottom. You can’t take it out.'>
+			<P>
+				The link opens a small page with your business name and one button. Gmail and other apps can also show their own{' '}
+				<strong>Unsubscribe</strong> button beside your name, and that works in one press.
+			</P>
+			<P>
+				After that they’re left out of every email campaign from this project, including one that’s already on its way. The page lets them
+				change their mind. It doesn’t touch SMS, or emails about something they ordered.
+			</P>
+			<Note>
+				Don’t worry when people leave. Someone who can’t find the way out presses “Report spam” instead, and that makes your emails land in
+				spam for everyone.
+			</Note>
+		</Section>
+
+		<Section
 			id='marketing-settings'
 			title='Settings'
 			lead='The same things as in set-up, to change later.'>
 			<P>
-				Your SMS account with its balance, a test, the price of one SMS, your business and your sending hours. After you change the key or
-				the sender ID, send one more test before the next campaign.
+				Your email account with a test, its limits and whether it reaches the inbox; your SMS account with its balance, a test and the price
+				of one SMS; your business and your sending hours. Add email or SMS here if you started with one of them. After you change an
+				account, a key or the sender ID, send one more test before the next campaign.
 			</P>
 		</Section>
 
@@ -633,7 +740,7 @@ const Marketing = () => (
 				rows={[
 					['See marketing', 'The dashboard, campaigns, contacts and their results.'],
 					['Write campaigns', 'Prepare campaigns, and add or change contacts and groups.'],
-					['Send campaigns', 'Send and schedule campaigns, which costs the business money.'],
+					['Send campaigns', 'Send and schedule campaigns. SMS cost the business money.'],
 				]}
 			/>
 			<P>
@@ -654,7 +761,7 @@ const Marketing = () => (
 					['Remove', 'Scheduled campaigns are cancelled. Contacts, past campaigns and who stopped are kept in case you add it again.'],
 					[
 						'Delete all marketing data',
-						'Offered after you remove it. Every contact, group, campaign and report goes for good, with the list of who stopped, and the links in SMS you already sent stop working.',
+						'Offered after you remove it. Every contact, group, campaign and report goes for good, with the list of who stopped, and the links in messages you already sent stop working.',
 					],
 				]}
 			/>

@@ -265,17 +265,19 @@ export const GUIDES: Guide[] = [
 	},
 	{
 		href: '/marketing',
-		title: 'SMS marketing',
+		title: 'Email and SMS marketing',
 		name: 'Marketing',
-		description: 'Send SMS campaigns to your customers: connect BulkSMSBD, import contacts, make groups, write, schedule and see how it went.',
+		description: 'Send emails and SMS to your customers: import contacts, make groups, design an email or write an SMS, schedule it and see how it went.',
 		icon: Megaphone,
 		group: 'Build',
 		topics: [
 			{ id: 'marketing-setup', title: 'Setting it up' },
 			{ id: 'marketing-import', title: 'Importing a list' },
 			{ id: 'marketing-campaigns', title: 'Making a campaign' },
+			{ id: 'marketing-email-campaign', title: 'Making an email campaign' },
+			{ id: 'marketing-designer', title: 'Designing an email' },
 			{ id: 'marketing-count', title: 'How SMS are counted' },
-			{ id: 'marketing-stop', title: 'How people stop your messages' },
+			{ id: 'marketing-unsubscribe', title: 'How people unsubscribe' },
 		],
 	},
 	{
