@@ -1,10 +1,11 @@
 import Guide from '@/components/docs/Guide';
-import { A, List, Note, P, Section, Terms } from '@/components/docs/prose';
+import { A, C, CodeBlock, List, Note, P, Section, Terms } from '@/components/docs/prose';
+import { PROJECT_KEY, PUBLIC_API } from '@/lib/config';
 import { guideMeta } from '@/lib/seo';
 
 export const metadata = guideMeta('/marketing');
 
-/** SMS and email marketing (backend docs/marketing/EMAIL_SMS.md, ES-02…ES-13). Every section id is a GuideLink target in the panel. */
+/** SMS and email marketing (backend docs/marketing/EMAIL_SMS.md, ES-02…ES-14). Every section id is a GuideLink target in the panel. */
 
 const SECTIONS = [
 	{ id: 'marketing', title: 'What Marketing is' },
@@ -17,6 +18,8 @@ const SECTIONS = [
 	{ id: 'marketing-contacts', title: 'Contacts' },
 	{ id: 'marketing-import', title: 'Importing a list' },
 	{ id: 'marketing-from-page', title: 'Bringing people in from a page' },
+	{ id: 'marketing-sign-up', title: 'A sign-up form on your website' },
+	{ id: 'marketing-api', title: 'From your own server' },
 	{ id: 'marketing-consent', title: 'Who agreed to hear from you' },
 	{ id: 'marketing-groups', title: 'Groups' },
 	{ id: 'marketing-auto-groups', title: 'Groups that fill themselves' },
@@ -231,7 +234,7 @@ const Marketing = () => (
 			lead='The people your campaigns go to. Each person is here once, matched by their number, then their email.'>
 			<P>
 				Contacts are their own list. Stopping someone’s messages or deleting them here doesn’t change your Customers page or any other
-				page. There are three ways to add people:
+				page. These are the ways to add people:
 			</P>
 			<List
 				items={[
@@ -244,6 +247,13 @@ const Marketing = () => (
 					<>
 						<strong>Contacts from a page</strong> (under ⋯): people who are already in this project. See{' '}
 						<A href='#marketing-from-page'>Bringing people in from a page</A>.
+					</>,
+					<>
+						<strong>Sign-up form for your website</strong> (under ⋯): visitors add themselves. See{' '}
+						<A href='#marketing-sign-up'>A sign-up form on your website</A>.
+					</>,
+					<>
+						<strong>Your own server</strong>, for developers. See <A href='#marketing-api'>From your own server</A>.
 					</>,
 				]}
 			/>
@@ -297,6 +307,51 @@ const Marketing = () => (
 		</Section>
 
 		<Section
+			id='marketing-sign-up'
+			title='A sign-up form on your website'
+			lead='Visitors leave their email or phone number, and become contacts by themselves.'>
+			<P>
+				In Contacts, open ⋯ and choose <strong>Sign-up form for your website</strong>, or add it in Widgets. Choose what to ask for and
+				the group people go in, then put its code on your site: as a card, one line in your footer, or a button. All its options are in{' '}
+				<A href='/widgets#signup'>Sign-up form</A>.
+			</P>
+			<P>
+				People who leave an email address get an email with a button first, and are on your list once they press it. It keeps mistyped
+				and made-up addresses out, which helps your emails reach the inbox. Until then they say <strong>Waiting to confirm</strong>.
+			</P>
+		</Section>
+
+		<Section
+			id='marketing-api'
+			title='From your own server'
+			lead='For developers: add people, look one up, or stop their messages, from a system of your own.'>
+			<P>
+				These calls need a <A href='/public-api#api-keys'>server key</A> and Marketing turned on. Never call them from a website: visitors
+				would see the key. For a website, use the <A href='#marketing-sign-up'>sign-up form</A>.
+			</P>
+			<CodeBlock
+				label='Add someone'
+				code={`curl '${PUBLIC_API}/marketing/contacts?apiKey=${PROJECT_KEY}' \\
+  -H "Authorization: Bearer $MINT_SERVER_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"email": "rahim@example.com", "phone": "01712345678", "name": "Rahim", "groups": ["Newsletter"], "details": {"City": "Dhaka"}, "agreed": true}'`}
+			/>
+			<Terms
+				head={['Call', 'Does']}
+				rows={[
+					[<C key='a'>POST /marketing/contacts</C>, <>Adds the person, or updates them if their email or phone is already here. <C>agreed</C> is needed: true if they agreed to hear from you, false if not.</>],
+					[<C key='g'>GET /marketing/contacts?email=…</C>, <>One person, by <C>email</C> or <C>phone</C>, and whether they can get SMS and email.</>],
+					[<C key='s'>POST /marketing/contacts/stop</C>, <>Stops their messages. Send <C>channels: ["email"]</C> or <C>["sms"]</C> to stop just one.</>],
+					[<C key='l'>GET /marketing/groups</C>, 'Your groups, with how many people are in each.'],
+				]}
+			/>
+			<P>
+				Groups and details go by the names you gave them in Marketing, and have to be there already. Someone who stopped or
+				unsubscribed stays that way, whatever you send.
+			</P>
+		</Section>
+
+		<Section
 			id='marketing-consent'
 			title='Who agreed to hear from you'
 			lead='Each contact says it for SMS and for email, separately.'>
@@ -307,6 +362,7 @@ const Marketing = () => (
 					['Hasn’t agreed', 'They’re kept as a contact and left out of campaigns, until you say they agreed.'],
 					['Stopped', 'They pressed the stop link in an SMS, or someone here switched them off. No SMS campaign goes to them.'],
 					['Gets email', 'Email campaigns go to them.'],
+					['Waiting to confirm', 'They signed up on your website and haven’t pressed the button in the email yet. No email campaign goes to them until they do.'],
 					['Unsubscribed', 'They unsubscribed, or someone here switched them off. No email campaign goes to them.'],
 					['Wrong address', 'Their mail server said there’s no such address. Correct it on their page, and they get email again.'],
 				]}

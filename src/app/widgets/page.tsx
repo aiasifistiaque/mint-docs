@@ -30,6 +30,7 @@ const SECTIONS = [
 	{ id: 'thanks', title: 'Thank-you page' },
 	{ id: 'orders', title: 'My orders' },
 	{ id: 'search', title: 'Search (stores)' },
+	{ id: 'signup', title: 'Sign-up form' },
 	{ id: 'mint-js', title: 'Mint in your own code' },
 	{ id: 'coming-next', title: 'Coming next' },
 	{ id: 'faq', title: 'Troubleshooting' },
@@ -52,7 +53,7 @@ const Widgets = () => (
 			<Terms
 				head={['Step', 'What you do']}
 				rows={[
-					['Widget', 'Pick one: Login & account, Cart, Checkout, Thank-you page, My orders or — for a store — Search. Widgets that are coming soon show greyed out.'],
+					['Widget', 'Pick one: Login & account, Cart, Checkout, Thank-you page, My orders, Sign-up form or — for a store — Search. Widgets that are coming soon show greyed out.'],
 					['Customers', <>Login & account only: MINT’s Customers (the default) or a model of your own. See <A href='#login-customers'>Your customer model</A>.</>],
 					['Shop', <>Cart, Checkout, Thank-you page and My orders: which model holds your products (and, for all but the cart, where orders go). The <A href='#shop'>Shop</A> settings are right there to fill in and save.</>],
 					['Set up', 'The widget’s options, such as a card or a button, and what it asks for.'],
@@ -483,6 +484,48 @@ const Widgets = () => (
 		</Section>
 
 		<Section
+			id='signup'
+			title='Sign-up form'
+			lead='“Get our offers and news”: visitors leave an email or a phone number, and become contacts in Marketing.'>
+			<P>
+				<A href='/marketing#marketing-setup'>Marketing</A> has to be on. Then add the widget and put its code where you want the form.
+				The same widget can look different in different places:
+			</P>
+			<CodeBlock
+				label='three ways to show it'
+				code={'<!-- a card, on a page -->\n<div data-mint="signup"></div>\n\n<!-- one line, for a footer -->\n<div data-mint="signup" data-layout="line"></div>\n\n<!-- a button that opens the card -->\n<div data-mint="signup" data-layout="button"></div>'}
+			/>
+			<Terms
+				head={['Option', 'What it does']}
+				rows={[
+					['Ask for', 'An email address, a phone number, or both. With both, one is enough. Ask only for what you’ll use.'],
+					['Ask for their name', 'So a message can start with “Hi Rahim”. They can leave it empty.'],
+					['Put them in a group', 'A group you fill by hand, or a new one made on the spot. Then you can send to just the people who signed up here.'],
+					['Ask them to confirm by email', 'On to begin with. They get an email with a button, and get your campaigns once they press it. Phone numbers aren’t confirmed.'],
+					['Make them tick a box to agree', 'Some countries ask for it. Without it, the line about your messages is shown under the form.'],
+				]}
+			/>
+			<P>
+				The confirming email goes out from the email account you chose for Marketing. Its subject, message and button are in the
+				widget’s Texts, like every other word. The button’s link works for seven days.
+			</P>
+			<List
+				items={[
+					<>
+						Until they press the button, Contacts shows them as <strong>Waiting to confirm</strong> and no email campaign goes to them.
+					</>,
+					'Someone who unsubscribed gets your emails again only by pressing the button. A phone number that stopped your SMS stays stopped.',
+					'Signing up never changes someone who’s already a contact: their name and details stay as they are. They’re only put in the form’s group.',
+					'The form answers the same whether or not someone was already on your list, so nobody can use it to look up an address.',
+					'Scripts and repeated tries are kept out. Under a sudden rush the form asks people to try again a little later, so your account’s limit isn’t used up.',
+				]}
+			/>
+			<Note>
+				Has your project a domain in its settings? Then only that website can use the form.
+			</Note>
+		</Section>
+
+		<Section
 			id='mint-js'
 			title='Mint in your own code'
 			lead='mint.js gives your page’s scripts window.Mint.'>
@@ -504,6 +547,7 @@ const Widgets = () => (
 					[<C key='cs'>Mint.cart.set(id, quantity, variant)</C>, <>Sets a line’s quantity; 0 removes it. Also <C>remove(id, variant)</C> and <C>clear()</C>.</>],
 					[<C key='cp'>Mint.cart.product(id)</C>, 'A product as the cart sees it: name, price, variants with their price and stock.'],
 					[<C key='cf'>Mint.cart.format(amount)</C>, 'An amount in your currency, written the visitor’s way.'],
+					[<C key='su'>Mint.signUp({'{ email, phone, name, agreed }'})</C>, <>Adds someone from your own form, by the <A href='#signup'>Sign-up form</A>’s rules. Send an email, a phone or both. Gives <C>{'{ ok, confirm }'}</C>; confirm is true when they have to press the button in an email. <C>Mint.on('signup', cb)</C> hears every sign-up.</>],
 					[<C key='so'>Mint.search.open(q)</C>, <>Opens the <A href='#search'>Search</A> window, with q typed in. <C>Mint.on('search:results', cb)</C> gives each search’s answer.</>],
 				]}
 			/>
@@ -538,7 +582,7 @@ const Widgets = () => (
 						<A href='/organization'>organization settings</A>; see <A href='/payments'>Payments</A>.
 					</>,
 					<>
-						<strong>Forms</strong>: contact and newsletter forms built from your models, with spam protection.
+						<strong>Forms</strong>: contact and request forms built from your models, with spam protection.
 					</>,
 					<>
 						<strong>Booking</strong>: free slots worked out on the server, so there are no double bookings.
@@ -560,6 +604,8 @@ const Widgets = () => (
 					['A change doesn’t show', 'Sites pick up saved changes within a minute. Reload the page.'],
 					['The colours clash with my page', <>Set <em>Light or dark</em> to Always light or Always dark, or pick a colour under <em>Look</em>.</>],
 					['Signed in, but my API calls get 401', <>Use <C>Mint.api</C>: plain <C>fetch</C> doesn’t send the customer’s token.</>],
+					['The Sign-up form won’t switch on', <>Turn <A href='/marketing#marketing-setup'>Marketing</A> on first: people who sign up become its contacts.</>],
+					['Someone signed up and gets no emails', <>They may not have pressed the button in the email yet: Contacts says <strong>Waiting to confirm</strong>. Ask them to look in their spam folder, or to sign up once more after ten minutes for a new email.</>],
 					['The cart won’t switch on', <>Set up the <A href='#shop'>Shop</A> first and save it.</>],
 					['Sign-ups don’t show in my model', <>Check the <A href='#login-customers'>customer model</A> in the widget’s setup (Edit → Customers). If a field you picked was removed or renamed, pick it again.</>],
 					['An add-to-cart button does nothing', <>Check the product ID (a wrong one, or a product that isn’t for sale, shows “Not found”) and that it isn’t sold out.</>],

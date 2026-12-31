@@ -484,6 +484,10 @@ const mine = await fetch('${PUBLIC_API}/bookings?apiKey=${PROJECT_KEY}', {
 				<C>X-Api-Key: mint_sk_…</C> works too. Any key in use opens every endpoint that needs a key. A wrong or revoked key, or
 				none, answers <C>401</C> with <C>code: "key_required"</C>. <strong>Revoke</strong> stops a key at once.
 			</P>
+			<P>
+				A server key also adds people to Marketing’s contacts, without making an endpoint: see{' '}
+				<A href='/marketing#marketing-api'>From your own server</A>.
+			</P>
 			<Note tone='warn'>
 				Never put a key in a website, an app or a message — anyone who sees the page’s code has it. Browsers call endpoints for
 				anyone or for signed-in customers; keys are for servers.
