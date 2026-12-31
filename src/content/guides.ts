@@ -111,6 +111,8 @@ export const GUIDES: Guide[] = [
 			{ id: 'email', title: 'Who sends what' },
 			{ id: 'email-accounts', title: 'A project’s email accounts' },
 			{ id: 'connect-email', title: 'Connecting an account' },
+			{ id: 'email-big-lists', title: 'Sending to many people' },
+			{ id: 'email-domain', title: 'Will it reach the inbox?' },
 			{ id: 'default-account', title: 'The default account' },
 			{ id: 'email-designs', title: 'How your emails look' },
 			{ id: 'email-server', title: 'Your organization’s email server' },

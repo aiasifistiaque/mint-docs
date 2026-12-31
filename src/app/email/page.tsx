@@ -11,13 +11,16 @@ export const metadata = guideMeta('/email');
  * Section ids are targets of the tenant panel's GuideLink (email,
  * email-accounts, connect-email, default-account, email-server, email-test,
  * email-log, email-designs, design-look, design-header, design-colours,
- * design-footer, automation-email-design) — keep them.
+ * design-footer, automation-email-design, email-big-lists, email-domain)
+ * — keep them.
  */
 
 const SECTIONS = [
 	{ id: 'email', title: 'Who sends what' },
 	{ id: 'email-accounts', title: 'A project’s email accounts' },
 	{ id: 'connect-email', title: 'Connecting an account' },
+	{ id: 'email-big-lists', title: 'Sending to many people' },
+	{ id: 'email-domain', title: 'Will it reach the inbox?' },
 	{ id: 'default-account', title: 'The default account' },
 	{ id: 'email-designs', title: 'How your emails look' },
 	{ id: 'design-look', title: 'Plain or designed' },
@@ -83,7 +86,8 @@ const Email = () => (
 					['Email provider', 'Optional: pick yours to fill in the server and port.'],
 					['SMTP server', <>Your host’s outgoing server, e.g. <code>smtp.gmail.com</code>.</>],
 					['Port', '587 (secured after connecting) or 465 (secured from the start). The security follows the port.'],
-					['Email', 'The address emails come from. It’s also the sign-in.'],
+					['Email', 'The address emails come from. It’s also the sign-in, unless you press “The sign-in is something else” under it.'],
+					['Username', 'Only for accounts that sign in with something other than the address, like Amazon SES, SendGrid or Brevo.'],
 					['Password', 'The account’s password — or an app password for Gmail and Outlook.'],
 				]}
 			/>
@@ -96,6 +100,61 @@ const Email = () => (
 			<Note>
 				The password is stored encrypted and never shown again. When editing, leave it empty to keep the saved one — Test
 				connection then uses the saved one too.
+			</Note>
+		</Section>
+
+		<Section
+			id='email-big-lists'
+			title='Sending to many people'
+			lead='A normal mailbox is made for one person’s emails. For a big list, connect a service made for it.'>
+			<P>
+				Every mailbox has a limit on how many emails it sends. MINT starts with what your provider usually allows, and you can change it
+				to match your plan.
+			</P>
+			<Terms
+				head={['Account', 'Starts at']}
+				rows={[
+					['Google Workspace', '2,000 a day'],
+					['A personal address, like @gmail.com', '50 an hour and 400 a day'],
+					['Microsoft 365', '1,000 an hour and 10,000 a day'],
+					['Namecheap Private Email', '500 an hour'],
+					['Hostinger', '200 an hour and 1,000 a day'],
+					['Zoho Mail', '50 an hour and 200 a day. Zoho doesn’t publish its limit, so check your plan'],
+					['Amazon SES, SendGrid, Mailgun, Resend', '5,000 an hour. Your plan there decides the real number'],
+					['Brevo', '1,000 an hour. Your plan there decides the real number'],
+					['Any other server', '100 an hour'],
+				]}
+			/>
+			<P>
+				The five services in the last lines are in the <strong>Email provider</strong> list, marked “big lists”. Pick one and MINT fills in
+				the server. You make an account with the service, prove there that your domain is yours, and paste the username and password (or
+				key) it gives you. You pay the service directly.
+			</P>
+		</Section>
+
+		<Section
+			id='email-domain'
+			title='Will it reach the inbox?'
+			lead='What Gmail, Yahoo and Outlook check before they trust an email. In a row’s ⋯ menu, and in Marketing.'>
+			<P>
+				MINT looks at the domain of your address (the part after the @) and shows three things, each green or with what to do. When there’s a
+				line to add, copy it to the <strong>DNS</strong> page of the company where you bought the domain, then press{' '}
+				<strong>Check again</strong>. A change can take up to a day to be seen.
+			</P>
+			<Terms
+				head={['Name', 'What it does']}
+				rows={[
+					['SPF', 'A list of the servers that may send email for your domain. A domain has one SPF record: change the one you have, never add a second.'],
+					['DKIM', 'A signature on every email that shows it’s really from you. You switch it on in your email provider’s settings, and it gives you a record to add.'],
+					['DMARC', 'What mail services should do with emails that pretend to be from you. The record MINT suggests only watches, so nothing changes for the email you send today.'],
+				]}
+			/>
+			<P>
+				An orange question mark means MINT couldn’t tell from outside. That’s common for DKIM, because every provider names it differently.
+				Look in your provider’s settings; if it says DKIM is on, you’re fine.
+			</P>
+			<Note>
+				A personal address, like @gmail.com, can’t have these records. Use an address on your own domain before you send to many people.
 			</Note>
 		</Section>
 

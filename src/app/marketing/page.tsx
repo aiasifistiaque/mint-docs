@@ -10,6 +10,7 @@ const SECTIONS = [
 	{ id: 'marketing', title: 'What Marketing is' },
 	{ id: 'marketing-setup', title: 'Setting it up' },
 	{ id: 'marketing-bulksmsbd', title: 'Your BulkSMSBD account' },
+	{ id: 'marketing-email-account', title: 'Your email account' },
 	{ id: 'marketing-business', title: 'Your business' },
 	{ id: 'marketing-turn-on', title: 'Turning it on' },
 	{ id: 'marketing-dashboard', title: 'The dashboard' },
@@ -120,6 +121,32 @@ const Marketing = () => (
 					['Your balance is too low, or has expired', 'Recharge your BulkSMSBD account, then try again.'],
 				]}
 			/>
+		</Section>
+
+		<Section
+			id='marketing-email-account'
+			title='Your email account'
+			lead='For email campaigns, which are coming. Which address they come from, and how many it may send.'>
+			<List
+				ordered
+				items={[
+					<>
+						Choose one of the project’s <A href='/email#email-accounts'>email accounts</A>, or connect a new one. It’s the same list as in
+						Project → Email.
+					</>,
+					<>Send yourself a test. It arrives the way your customers will see it.</>,
+					<>
+						See if your emails <A href='/email#email-domain'>will reach the inbox</A>, and add what’s missing.
+					</>,
+					<>
+						Check how many emails an hour and a day the account may send. A big campaign is spread out to stay under that. For thousands of
+						people, connect <A href='/email#email-big-lists'>a service made for big lists</A>.
+					</>,
+				]}
+			/>
+			<P>
+				If you change the account’s server, address or password in Project → Email, send one more test here before the next campaign.
+			</P>
 		</Section>
 
 		<Section
