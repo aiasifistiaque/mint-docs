@@ -5,12 +5,15 @@ import { guideMeta } from '@/lib/seo';
 
 export const metadata = guideMeta('/marketing');
 
-/** SMS and email marketing (backend docs/marketing/EMAIL_SMS.md, ES-02…ES-14). Every section id is a GuideLink target in the panel. */
+/** SMS and email marketing (backend docs/marketing/EMAIL_SMS.md, ES-02…ES-15). Every section id is a GuideLink target in the panel. */
 
 const SECTIONS = [
 	{ id: 'marketing', title: 'What Marketing is' },
 	{ id: 'marketing-setup', title: 'Setting it up' },
+	{ id: 'marketing-sms-account', title: 'Choosing an SMS gateway' },
 	{ id: 'marketing-bulksmsbd', title: 'Your BulkSMSBD account' },
+	{ id: 'marketing-twilio', title: 'Your Twilio account' },
+	{ id: 'marketing-countries', title: 'SMS to more than one country' },
 	{ id: 'marketing-email-account', title: 'Your email account' },
 	{ id: 'marketing-business', title: 'Your business' },
 	{ id: 'marketing-turn-on', title: 'Turning it on' },
@@ -41,6 +44,7 @@ const SECTIONS = [
 	{ id: 'marketing-email-preview', title: 'Preview and test' },
 	{ id: 'marketing-brand', title: 'Your brand in emails' },
 	{ id: 'marketing-stop', title: 'How people stop your SMS' },
+	{ id: 'marketing-replies', title: 'People who answer STOP' },
 	{ id: 'marketing-unsubscribe', title: 'How people unsubscribe from your emails' },
 	{ id: 'marketing-settings', title: 'Settings' },
 	{ id: 'marketing-roles', title: 'Who can do what' },
@@ -71,12 +75,11 @@ const Marketing = () => (
 						<strong>Email</strong> goes out from your own email account, to any country. It costs nothing extra here.
 					</>,
 					<>
-						<strong>SMS</strong> works in Bangladesh, through BulkSMSBD. You open your own account with BulkSMSBD and pay it directly; MINT
-						adds nothing to the price.
+						<strong>SMS</strong> goes through a gateway: BulkSMSBD in Bangladesh, Twilio for other countries. You open your own account
+						with it and pay it directly; MINT adds nothing to the price.
 					</>,
 				]}
 			/>
-			<Note>SMS gateways for other countries are coming.</Note>
 		</Section>
 
 		<Section
@@ -95,12 +98,27 @@ const Marketing = () => (
 					</>,
 					<>
 						For SMS, choose the country you send to, then the gateway: the company that sends your SMS. Connect your account with it (
-						<A href='#marketing-bulksmsbd'>below</A>) and send yourself one test SMS.
+						<A href='#marketing-sms-account'>below</A>) and send yourself one test SMS. You can add more countries.
 					</>,
 					<>Check your business name, time zone and sending hours, and turn it on.</>,
 				]}
 			/>
 			<P>It saves as you go, so you can close it and finish later from the Widgets page.</P>
+		</Section>
+
+		<Section
+			id='marketing-sms-account'
+			title='Choosing an SMS gateway'
+			lead='The gateway is the company that sends your SMS. Which one depends on the country.'>
+			<Terms
+				head={['You send to', 'Use']}
+				rows={[
+					['Bangladesh', <><A href='#marketing-bulksmsbd'>BulkSMSBD</A>. It’s made for Bangladesh and costs far less there than any international gateway.</>],
+					['Any other country', <><A href='#marketing-twilio'>Twilio</A>. The price is different in each country, and some countries ask you to register first.</>],
+					['Both', <>Connect both. Each country goes through its own gateway, in the same campaign. See <A href='#marketing-countries'>SMS to more than one country</A>.</>],
+				]}
+			/>
+			<P>When you pick a country, MINT tells you what it asks for before you type anything. Gateways marked Coming can’t be used yet.</P>
 		</Section>
 
 		<Section
@@ -147,6 +165,87 @@ const Marketing = () => (
 		</Section>
 
 		<Section
+			id='marketing-twilio'
+			title='Your Twilio account'
+			lead='For every country but Bangladesh. MINT asks for three things.'>
+			<List
+				ordered
+				items={[
+					<>
+						Open an account at <A href='https://www.twilio.com/try-twilio'>twilio.com</A> and add some money to it. A trial account only
+						sends to numbers you’ve verified there.
+					</>,
+					<>
+						Get a <strong>sender</strong>. That’s a phone number you rent from Twilio, a name of up to 11 letters (not for the US and
+						Canada), or a Messaging Service, which picks the right number for each country.
+					</>,
+					<>
+						In the Twilio Console, open <strong>Messaging, Settings, Geo permissions</strong> and switch on each country you send to.
+					</>,
+					<>
+						On the Console’s first page, copy the <strong>Account SID</strong> (it starts with AC) and the <strong>auth token</strong>. An
+						API key doesn’t work here.
+					</>,
+					<>
+						Paste them into MINT with your sender, and press <strong>Connect Twilio</strong>. MINT shows your balance and looks up the
+						price for your country. You can change the price.
+					</>,
+					<>Send yourself a test. MINT waits a few seconds and tells you if it arrived.</>,
+				]}
+			/>
+			<Note>
+				For the <strong>United States</strong>, register your business and your number in Twilio before anything else. Twilio calls it A2P
+				10DLC, or Toll-Free Verification for a toll-free number. It can take days or weeks, and until it’s done the phone networks refuse
+				your messages.
+			</Note>
+			<P>
+				The price from Twilio’s list doesn’t include the small fee US and Canadian phone networks add to each SMS. Type your own price if
+				you want it counted.
+			</P>
+			<Terms
+				head={['If it says', 'Do this']}
+				rows={[
+					['Twilio doesn’t accept this Account SID and auth token', 'Copy both again. If you made a new auth token in Twilio, the old one stops working.'],
+					['Your account isn’t allowed to send to this country', 'Switch the country on under Geo permissions in the Twilio Console.'],
+					['Your US number isn’t registered yet', 'Finish A2P 10DLC in the Twilio Console and wait until it’s approved.'],
+					['Your account is a trial', 'Upgrade it in the Twilio Console.'],
+					['This sender isn’t a number of your account', 'Write it with + and the country code, as in the Console.'],
+				]}
+			/>
+		</Section>
+
+		<Section
+			id='marketing-countries'
+			title='SMS to more than one country'
+			lead='In Marketing → Settings, press Add a country.'>
+			<P>
+				Each country goes through one gateway, at its own price. Write one campaign, and each person gets it through the gateway for their
+				country. Costs in two currencies are shown side by side, not added up.
+			</P>
+			<List
+				items={[
+					<>
+						<strong>Numbers.</strong> Choose which country numbers without a country code are from. Write all others with +, like +44 7700
+						900123. People in a country you haven’t added are left out, and the campaign says how many.
+					</>,
+					<>
+						<strong>Hours.</strong> Your sending hours count by the clock where each person is, and some countries have hours of their own,
+						like 8 am to 9 pm in the US. Where it’s night, people get it in their morning. Check and send shows when.
+					</>,
+					<>
+						<strong>Links.</strong> Phone networks in India, Malaysia, the UAE and Saudi Arabia block an SMS with a web address. If your
+						message has one, people there are left out.
+					</>,
+					<>
+						<strong>Moving a country</strong> to another gateway: add it again and choose the other one. That waits until no campaign is on
+						its way there.
+					</>,
+				]}
+			/>
+			<Note>MINT knows the main rules of the countries it names, not every law. Check what yours says about advertising by SMS.</Note>
+		</Section>
+
+		<Section
 			id='marketing-email-account'
 			title='Your email account'
 			lead='Which address your campaigns come from, and how many it may send.'>
@@ -181,12 +280,12 @@ const Marketing = () => (
 				rows={[
 					['Business name and address', 'People see them at the bottom of every email, and on the page where they stop your messages.'],
 					['Time zone', 'Every time you pick in Marketing is in this time zone.'],
-					['Only send between', 'For SMS: 9 am to 9 pm unless you change it. Anything due outside these hours waits for the next morning. Emails go out at any hour.'],
+					['Only send between', 'For SMS: 9 am to 9 pm unless you change it. Anything due outside these hours waits for the next morning. In another country, they count by the clock there. Emails go out at any hour.'],
 					['Don’t send anyone more than one a day', 'People who got an SMS in the last 24 hours are left out of the next SMS campaign, and the same for emails.'],
 					['Most SMS in a month (in Settings)', 'A campaign that would go over it can’t be sent. Leave it empty for no limit.'],
 					[
 						'Word before the stop link (in Settings)',
-						'The short word at the end of every SMS. A Bangla word there turns every SMS into a Bangla one, which holds fewer characters.',
+						'The short word before the link at the end of an SMS. A Bangla word there turns every SMS into a Bangla one, which holds fewer characters.',
 					],
 				]}
 			/>
@@ -213,8 +312,8 @@ const Marketing = () => (
 					</>,
 					<>
 						<strong>Numbers</strong>. For email: how many were sent and opened, how many people clicked a link or unsubscribed, and how
-						many you can email. For SMS: how many were sent and what they cost, how many people opened a link or stopped your SMS, how many
-						you can text, and your balance. Most say how they compare with the same number of days before.
+						many you can email. For SMS: how many were sent and what they cost, how many arrived (through Twilio), how many people opened a link or stopped your SMS, how many
+						you can text, and the balance of each gateway. Most say how they compare with the same number of days before.
 					</>,
 					<>
 						<strong>Calendar</strong> and <strong>Coming up</strong>: what went out and what’s next.
@@ -360,7 +459,7 @@ const Marketing = () => (
 				rows={[
 					['Gets SMS', 'Campaigns go to them.'],
 					['Hasn’t agreed', 'They’re kept as a contact and left out of campaigns, until you say they agreed.'],
-					['Stopped', 'They pressed the stop link in an SMS, or someone here switched them off. No SMS campaign goes to them.'],
+					['Stopped', 'They pressed the stop link in an SMS, answered STOP, or someone here switched them off. No SMS campaign goes to them.'],
 					['Gets email', 'Email campaigns go to them.'],
 					['Waiting to confirm', 'They signed up on your website and haven’t pressed the button in the email yet. No email campaign goes to them until they do.'],
 					['Unsubscribed', 'They unsubscribed, or someone here switched them off. No email campaign goes to them.'],
@@ -425,7 +524,7 @@ const Marketing = () => (
 			</P>
 			<P>
 				The box beside it says how many people that is, and who’s left out and why: no number or email, hasn’t agreed, stopped or
-				unsubscribed, or got one in the last 24 hours.
+				unsubscribed, a country you don’t send to, or got one in the last 24 hours.
 			</P>
 		</Section>
 
@@ -452,8 +551,9 @@ const Marketing = () => (
 				]}
 			/>
 			<P>
-				A line to stop your messages is added to the end by itself. It’s in the preview and in the count. Say who you are in the message:
-				people see a number, not your name, unless your sender ID is a brand name.
+				A line to stop your messages is added to the end by itself. It’s in the preview and in the count. If it differs between your
+				countries, choose one under the phone to see it. Say who you are in the message: people see a number, not your name, unless your
+				sender is a name.
 			</P>
 		</Section>
 
@@ -551,7 +651,7 @@ const Marketing = () => (
 				For an email, it also tells you if your address may land in spam, and what to add.
 			</P>
 			<P>
-				For SMS, it shows how many there are in all, about what they cost, and your balance. The cost is worked out from the price you typed in Settings. BulkSMSBD’s own bill is the real one. For over 1,000 people, you type
+				For SMS, it shows how many there are in all, about what they cost, and your balance, for each country if there’s more than one. The cost is worked out from the prices in Settings. The gateway’s own bill is the real one. For over 1,000 people, you type
 				the number of people before it sends.
 			</P>
 		</Section>
@@ -563,13 +663,15 @@ const Marketing = () => (
 			<Terms
 				head={['Number', 'What it means']}
 				rows={[
-					['Sent', 'BulkSMSBD took the SMS. It doesn’t tell MINT whether each phone got it.'],
+					['Sent', 'The gateway took the SMS.'],
+					['Delivered', 'The phone network says it arrived. Only Twilio tells MINT this; through BulkSMSBD an SMS stays at Sent. It can take some minutes, or longer if a phone is off.'],
+					['Not delivered', 'Twilio took it, and it didn’t arrive. The reasons are below: a phone that was off, a number that’s gone, or a network that blocked it. Twilio may still charge for it.'],
 					['Opened a link', 'People who opened a link in the message. Previews made by phones and apps aren’t counted.'],
-					['Stopped your SMS', 'People who used the stop link in this campaign.'],
+					['Stopped your SMS', 'People who used the stop link, or answered STOP, after this campaign.'],
 					['Didn’t go', 'With the reasons below, in words: a wrong number, or a message that got too long with someone’s name in it.'],
 					[
 						'Not sure',
-						'BulkSMSBD didn’t answer, so MINT can’t tell if these went out. They’re never sent again by themselves, so nobody gets it twice. Its panel shows if they did.',
+						'The gateway didn’t answer, so MINT can’t tell if these went out. They’re never sent again by themselves, so nobody gets it twice. The gateway’s own panel shows if they did.',
 					],
 				]}
 			/>
@@ -609,9 +711,9 @@ const Marketing = () => (
 			<P>MINT pauses one by itself, tells you why and notifies you when:</P>
 			<List
 				items={[
-					'your BulkSMSBD balance runs out,',
-					'your key or sender ID stops working,',
-					'BulkSMSBD doesn’t answer for a while,',
+					'your balance at the gateway runs out,',
+					'your key or sender stops working, or isn’t registered yet,',
+					'the gateway doesn’t answer for a while,',
 					'your email server turns emails down, or doesn’t answer for a while,',
 					'your email account hasn’t let MINT send for a day,',
 					'one in ten of the first 200 or more fail,',
@@ -746,9 +848,17 @@ const Marketing = () => (
 		<Section
 			id='marketing-stop'
 			title='How people stop your SMS'
-			lead='Every campaign SMS ends with a short stop link. You can’t take it out.'>
+			lead='A line at the end of the SMS says how. You can’t take it out.'>
+			<Terms
+				head={['Where', 'What the SMS ends with']}
+				rows={[
+					['Bangladesh, and most countries', 'A short stop link. People there often can’t answer these SMS, so “reply STOP” wouldn’t work.'],
+					['The US and Canada. Also the UK and Australia, if your number is from that country', <>“Reply STOP to opt out”. See <A href='#marketing-replies'>People who answer STOP</A>.</>],
+					['India, Malaysia, the UAE and Saudi Arabia', 'Nothing, because the phone networks there block links. Only send to people who asked for your messages, and switch off anyone who tells you to stop.'],
+				]}
+			/>
 			<P>
-				In Bangladesh people can’t answer these SMS, so “reply STOP” wouldn’t work. The link opens a small page with your business name, in
+				The link opens a small page with your business name, in
 				Bangla and English, with one button. After that they’re left out of every SMS campaign from this project, including one that’s
 				already on its way. The same page lets them change their mind.
 			</P>
@@ -756,6 +866,22 @@ const Marketing = () => (
 				It only stops campaigns. Messages about something they ordered, like the ones your store sends, aren’t touched. The links keep
 				working if you turn Marketing off or remove it.
 			</P>
+		</Section>
+
+		<Section
+			id='marketing-replies'
+			title='People who answer STOP'
+			lead='For numbers and Messaging Services from Twilio.'>
+			<P>
+				When someone answers STOP, Twilio blocks them at once, and MINT marks them <strong>Stopped</strong> so no campaign counts them
+				again. If they answer START later, they get your SMS again. START doesn’t undo it when you switched them off yourself.
+			</P>
+			<P>
+				For this, Twilio has to pass answers on to MINT. MINT sets that up by itself when you connect a number nothing else uses. If
+				answers already go somewhere else, MINT leaves that alone and asks you first: <strong>Send answers to Mint</strong> replaces the
+				other address, so whatever reads your answers today stops getting them.
+			</P>
+			<P>MINT only looks for STOP and START. It doesn’t show you what else people write; that’s in the Twilio Console.</P>
 		</Section>
 
 		<Section
@@ -781,9 +907,9 @@ const Marketing = () => (
 			title='Settings'
 			lead='The same things as in set-up, to change later.'>
 			<P>
-				Your email account with a test, its limits and whether it reaches the inbox; your SMS account with its balance, a test and the price
-				of one SMS; your business and your sending hours. Add email or SMS here if you started with one of them. After you change an
-				account, a key or the sender ID, send one more test before the next campaign.
+				Your email account with a test, its limits and whether it reaches the inbox; your SMS accounts with their countries, balances, prices and a
+				test; your business and your sending hours. Add email or SMS here if you started with one of them. After you change an
+				account, a key or the sender, send one more test before the next campaign.
 			</P>
 		</Section>
 

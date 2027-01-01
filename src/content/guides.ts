@@ -272,6 +272,7 @@ export const GUIDES: Guide[] = [
 		group: 'Build',
 		topics: [
 			{ id: 'marketing-setup', title: 'Setting it up' },
+			{ id: 'marketing-sms-account', title: 'Choosing an SMS gateway' },
 			{ id: 'marketing-import', title: 'Importing a list' },
 			{ id: 'marketing-campaigns', title: 'Making a campaign' },
 			{ id: 'marketing-email-campaign', title: 'Making an email campaign' },
