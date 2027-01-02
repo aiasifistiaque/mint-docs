@@ -5,7 +5,7 @@ import { guideMeta } from '@/lib/seo';
 
 export const metadata = guideMeta('/marketing');
 
-/** SMS and email marketing (backend docs/marketing/EMAIL_SMS.md, ES-02…ES-15). Every section id is a GuideLink target in the panel. */
+/** SMS and email marketing (backend docs/marketing/EMAIL_SMS.md, ES-02…ES-16). Every section id is a GuideLink target in the panel. */
 
 const SECTIONS = [
 	{ id: 'marketing', title: 'What Marketing is' },
@@ -13,6 +13,7 @@ const SECTIONS = [
 	{ id: 'marketing-sms-account', title: 'Choosing an SMS gateway' },
 	{ id: 'marketing-bulksmsbd', title: 'Your BulkSMSBD account' },
 	{ id: 'marketing-twilio', title: 'Your Twilio account' },
+	{ id: 'marketing-own-gateway', title: 'Another SMS company' },
 	{ id: 'marketing-countries', title: 'SMS to more than one country' },
 	{ id: 'marketing-email-account', title: 'Your email account' },
 	{ id: 'marketing-business', title: 'Your business' },
@@ -75,7 +76,7 @@ const Marketing = () => (
 						<strong>Email</strong> goes out from your own email account, to any country. It costs nothing extra here.
 					</>,
 					<>
-						<strong>SMS</strong> goes through a gateway: BulkSMSBD in Bangladesh, Twilio for other countries. You open your own account
+						<strong>SMS</strong> goes through a gateway: BulkSMSBD in Bangladesh, Twilio for other countries, or another SMS company you connect yourself. You open your own account
 						with it and pay it directly; MINT adds nothing to the price.
 					</>,
 				]}
@@ -115,6 +116,7 @@ const Marketing = () => (
 				rows={[
 					['Bangladesh', <><A href='#marketing-bulksmsbd'>BulkSMSBD</A>. It’s made for Bangladesh and costs far less there than any international gateway.</>],
 					['Any other country', <><A href='#marketing-twilio'>Twilio</A>. The price is different in each country, and some countries ask you to register first.</>],
+					['A company near you', <>If you already have an account with one, or it costs less, <A href='#marketing-own-gateway'>connect it yourself</A>.</>],
 					['Both', <>Connect both. Each country goes through its own gateway, in the same campaign. See <A href='#marketing-countries'>SMS to more than one country</A>.</>],
 				]}
 			/>
@@ -210,6 +212,94 @@ const Marketing = () => (
 					['Your US number isn’t registered yet', 'Finish A2P 10DLC in the Twilio Console and wait until it’s approved.'],
 					['Your account is a trial', 'Upgrade it in the Twilio Console.'],
 					['This sender isn’t a number of your account', 'Write it with + and the country code, as in the Console.'],
+				]}
+			/>
+		</Section>
+
+		<Section
+			id='marketing-own-gateway'
+			title='Another SMS company'
+			lead='Connect a company that isn’t on the list, with the example on its API page. About ten minutes.'>
+			<P>
+				It works with any company that lets a website or an app send SMS through a web address. Look for <strong>API</strong>,{' '}
+				<strong>Developer</strong> or <strong>HTTP API</strong> in its panel or on its website. If you can’t find it, ask its support for
+				“the API document for sending an SMS”.
+			</P>
+			<List
+				ordered
+				items={[
+					<>
+						In Marketing, choose your country, then <strong>Another SMS company</strong>.
+					</>,
+					<>
+						On the company’s API page, copy the example for sending one SMS. It’s a long web address, or a command that starts with{' '}
+						<C>curl</C>. Paste it into MINT and press <strong>Fill in the form</strong>.
+					</>,
+					<>Write the company’s name, and check what goes in each field. The table below says what each choice means.</>,
+					<>
+						Paste your key and your sender ID. Choose how the company wants numbers written, and type what it charges for one SMS.
+					</>,
+					<>
+						Press <strong>Connect</strong>, and send a test SMS to your phone.
+					</>,
+					<>
+						MINT shows what the company answered. If the SMS arrived, say so, and choose the part of the answer that shows it worked. MINT
+						looks for that part every time, to know who got your SMS.
+					</>,
+				]}
+			/>
+			<P>An example can look like this:</P>
+			<CodeBlock
+				label='example'
+				code='https://api.example.com/sendsms?api_key=YOUR_KEY&to=8801712345678&msg=Hello&sender_id=MyShop'
+			/>
+			<Terms
+				head={['In a field', 'What it holds']}
+				rows={[
+					['Their number', 'The number of each person. Every company has one field for it, often called to, number or msisdn.'],
+					['The message', 'Your SMS. Often called message, msg or text.'],
+					['Sender ID', 'The name or number people see. The company gives it to you.'],
+					['Secret key', 'Your API key, token or password. It’s stored locked and never shown again.'],
+					['Fixed value', 'The same in every SMS, like your user name or a route.'],
+					['By letters', 'Two values, if the company wants to know when a message isn’t in English letters. For example text, and unicode for Bangla.'],
+					['New code', 'A different code for each SMS, if the company asks for a reference.'],
+				]}
+			/>
+			<P>
+				The last choice in a row says where the field goes. Leave it as it is unless the page says <strong>header</strong>. A key is often
+				sent in a header called <C>Authorization</C>; then paste <C>Bearer</C>, a space and your key, if that’s how the example writes it.
+			</P>
+			<Note>
+				Choose a part of the answer that would be different if the SMS had failed, like <C>status is “SUCCESS”</C>. If you choose one that’s
+				always there, MINT counts every SMS as sent.
+			</Note>
+			<Terms
+				head={['If it says', 'Do this']}
+				rows={[
+					['It didn’t let us in', 'Copy the key again. If the company only takes requests from certain servers (an IP list), switch that off: MINT’s servers don’t keep one address.'],
+					['Nothing takes SMS at this address', 'Compare the address with the API page, letter by letter.'],
+					['The address has to start with https://', 'Ask the company for its https address. Without it, others on the way could read your key.'],
+					['Nobody in the last 10 got it', 'The company refused everyone, so MINT paused the campaign. What it said is in the same message: often an empty balance. Put it right, then carry on.'],
+					['It didn’t arrive, though the answer looks fine', 'Check how numbers are written, and that your sender ID is approved.'],
+				]}
+			/>
+			<List
+				items={[
+					<>
+						<strong>What you don’t get.</strong> MINT can’t show your balance there, or whether each SMS arrived. Those are in the company’s
+						own panel. People stop your SMS with a link.
+					</>,
+					<>
+						<strong>Changing it.</strong> Press Change in Marketing → Settings. After you change anything but the name, the currency or the
+						price, send yourself a test again. If the address moves to another server, paste your key again too.
+					</>,
+					<>
+						<strong>More than one.</strong> You can connect up to five companies this way.
+					</>,
+					<>
+						<strong>What can’t be connected.</strong> A company that wants every message encrypted, or that only takes requests from one
+						fixed IP address. Ask its support if either can be switched off.
+					</>,
 				]}
 			/>
 		</Section>
@@ -313,7 +403,7 @@ const Marketing = () => (
 					<>
 						<strong>Numbers</strong>. For email: how many were sent and opened, how many people clicked a link or unsubscribed, and how
 						many you can email. For SMS: how many were sent and what they cost, how many arrived (through Twilio), how many people opened a link or stopped your SMS, how many
-						you can text, and the balance of each gateway. Most say how they compare with the same number of days before.
+						you can text, and the balance at BulkSMSBD and Twilio. Most say how they compare with the same number of days before.
 					</>,
 					<>
 						<strong>Calendar</strong> and <strong>Coming up</strong>: what went out and what’s next.
@@ -664,7 +754,7 @@ const Marketing = () => (
 				head={['Number', 'What it means']}
 				rows={[
 					['Sent', 'The gateway took the SMS.'],
-					['Delivered', 'The phone network says it arrived. Only Twilio tells MINT this; through BulkSMSBD an SMS stays at Sent. It can take some minutes, or longer if a phone is off.'],
+					['Delivered', 'The phone network says it arrived. Only Twilio tells MINT this; through BulkSMSBD or a company you connected yourself, an SMS stays at Sent. It can take some minutes, or longer if a phone is off.'],
 					['Not delivered', 'Twilio took it, and it didn’t arrive. The reasons are below: a phone that was off, a number that’s gone, or a network that blocked it. Twilio may still charge for it.'],
 					['Opened a link', 'People who opened a link in the message. Previews made by phones and apps aren’t counted.'],
 					['Stopped your SMS', 'People who used the stop link, or answered STOP, after this campaign.'],
